@@ -13,7 +13,7 @@ const CTA_URL = "https://fluxo-azul-new.vercel.app/";
 // ============================================
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navLinks = ['Benefícios', 'Calculadora', 'Preços', 'Depoimentos', 'FAQ'];
+  const navLinks = ['Benefícios', 'Calculadora', 'Preços', 'FAQ'];
 
   return (
     <motion.nav
@@ -121,8 +121,8 @@ function HeroSection() {
         transition={{ duration: 0.8 }}
       >
         <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-          Transforme sua operação em uma{' '}
-          <span className="text-[#00f5d4]">máquina de vendas e gestão</span>{' '}
+          Organize seu financeiro, sua agenda e{' '}
+          <span className="text-[#00f5d4]">suas cobranças</span>{' '}
           com o Ecossistema Azul.
         </h1>
       </motion.div>
@@ -133,8 +133,8 @@ function HeroSection() {
         transition={{ duration: 0.8, delay: 0.2 }}
         className="text-xl text-gray-400 max-w-3xl mx-auto mb-10"
       >
-        Fluxo financeiro, agendamento inteligente e IA de vendas em um só lugar. Pare de
-        perder dinheiro e comece a escalar seu negócio hoje mesmo.
+        Fluxo financeiro, agendamento e cobrança por WhatsApp em um só lugar. Pare de
+        perder dinheiro e comece a organizar seu negócio hoje mesmo.
       </motion.p>
 
       <motion.div
@@ -281,8 +281,8 @@ function HowItWorksSection() {
     },
     {
       number: "03",
-      title: "Vendas Automatizadas",
-      desc: "O Assistente Azul cria os scripts ideais para cada cliente. Você só revisa e envia com um clique.",
+      title: "Mensagens prontas para cobrar e vender",
+      desc: "O Assistente Azul prepara as mensagens ideais para cada cliente. Você só revisa e envia com um clique.",
       icon: "🤖"
     },
     {
@@ -376,13 +376,13 @@ function EcosystemSection() {
     {
       title: "Agenda Azul",
       subtitle: "Braço Operacional",
-      desc: "Agendamento inteligente para você eliminar buracos na sua agenda e aumentar sua taxa de ocupação.",
+      desc: "Organize seus agendamentos para eliminar buracos na agenda e aumentar sua taxa de ocupação.",
       icon: "📅"
     },
     {
       title: "Assistente Azul",
-      subtitle: "Inteligência de Vendas",
-      desc: "IA de alta conversão que cria campanhas, monitora status em tempo real e escreve scripts de venda para você.",
+      subtitle: "Mensagens de Venda e Cobrança",
+      desc: "Gera mensagens de cobrança, reativação e venda para você revisar e enviar pelo WhatsApp, com a chave Pix do seu negócio.",
       icon: "🤖"
     }
   ];
@@ -436,9 +436,6 @@ function ImpactCalculator() {
   
   // Quantos meses de Ecossistema
   const mesesEcossistema = Math.floor(prejuizoAnual / ecossistemaPremium);
-  
-  // Potencial de recuperação (60%)
-  const recuperacaoPotencial = prejuizoAnual * 0.60;
 
   return (
     <section id="calculadora" className="py-20 px-6 bg-gradient-to-b from-[#0a0a0a] to-[#050505]">
@@ -449,7 +446,7 @@ function ImpactCalculator() {
         className="max-w-5xl mx-auto"
       >
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Motor de Convicção
+          Calculadora de inadimplência
         </h2>
         <p className="text-center text-gray-400 mb-12 text-lg">
           Descubra quanto você está perdendo por inadimplência
@@ -525,7 +522,7 @@ function ImpactCalculator() {
             {/* Reforço */}
             <div className="border-t border-[#00f5d4]/20 pt-4">
               <p className="text-gray-400 text-base">
-                Com o Ecossistema Azul, você poderia recuperar até <span className="font-bold text-[#00f5d4]">R$ {recuperacaoPotencial.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> anualmente.
+                Com o Ecossistema Azul, você organiza a cobrança e trabalha para reduzir esse prejuízo mês a mês.
               </p>
             </div>
           </motion.div>
@@ -547,7 +544,7 @@ function ImpactCalculator() {
 
           {/* Rodapé Educativo */}
           <p className="text-center text-gray-500 text-xs italic">
-            Como calculamos: Aplicamos sua taxa de inadimplência sobre o faturamento mensal e projetamos o impacto anual considerando que 60% poderia ser recuperado com nossa metodologia.
+            Simulação ilustrativa: aplicamos sua taxa de inadimplência sobre o faturamento mensal para estimar o prejuízo anual. O resultado não é uma promessa de recuperação — ele depende da sua cobrança e dos seus clientes.
           </p>
         </div>
       </motion.div>
@@ -561,18 +558,18 @@ function ImpactCalculator() {
 function FeaturesSection() {
   const features = [
     {
-      title: "Agenda Azul Inteligente",
+      title: "Agenda Azul",
       desc: "Centralize todos os seus compromissos e agendamentos. Nunca mais perca uma oportunidade de venda por falta de organização.",
       icon: "📅"
     },
     {
       title: "Dashboard de Saúde Financeira",
-      desc: "Visualize em tempo real o que entra e o que sai. Tenha o controle total do seu caixa e recupere valores esquecidos.",
+      desc: "Acompanhe em um só painel o que entra, o que sai e o que está a receber. Tenha o controle do seu caixa e não deixe valores esquecidos para trás.",
       icon: "💰"
     },
     {
-      title: "Assistente de Vendas (IA)",
-      desc: "Crie scripts de venda personalizados com inteligência artificial. O Assistente Azul escreve, você revisa e envia.",
+      title: "Assistente de Vendas",
+      desc: "Crie mensagens de venda e cobrança personalizadas. O Assistente Azul prepara o texto, você revisa e envia pelo WhatsApp.",
       icon: "🤖"
     },
     {
@@ -586,8 +583,8 @@ function FeaturesSection() {
       icon: "👥"
     },
     {
-      title: "Operação Blindada",
-      desc: "Segurança total para sua empresa. Você decide o envio e mantém a conformidade com as normas, protegendo sua marca e sua reputação.",
+      title: "Você decide o envio",
+      desc: "Você decide o que enviar e quando. Mensagens em horário comercial e linguagem profissional, para proteger sua marca e sua reputação.",
       icon: "🛡️"
     }
   ];
@@ -627,7 +624,7 @@ function FeaturesSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-center text-gray-400 text-lg max-w-3xl mx-auto mb-16"
         >
-          Tudo o que você precisa para gerir, vender e escalar sem complicações.
+          Controle financeiro, agenda, cobranças e relatórios em um só lugar, sem complicações.
         </motion.p>
 
         {/* Grid de Funcionalidades */}
@@ -670,20 +667,20 @@ function FeaturesSection() {
 function TrustSection() {
   const benefits = [
     {
-      title: "Consultoria Estratégica",
-      desc: "1 hora de treinamento exclusivo para configurar sua operação e garantir total autonomia."
+      title: "Comece grátis por 14 dias",
+      desc: "Teste o Ecossistema Azul sem cartão de crédito e sem compromisso. Você só decide assinar depois de usar."
     },
     {
-      title: "Inteligência de Crescimento",
-      desc: "Dashboards avançados e scripts de venda otimizados para maximizar seus resultados."
+      title: "Relatórios e scripts de venda",
+      desc: "Dashboards e relatórios para acompanhar seu caixa, além de scripts de cobrança e venda prontos para revisar e enviar."
     },
     {
-      title: "Suporte VIP Prioritário",
-      desc: "Atendimento dedicado durante seu onboarding. Sua dúvida tem prioridade na nossa fila de suporte, garantindo agilidade total no seu início."
+      title: "Suporte por WhatsApp",
+      desc: "Suporte por WhatsApp em horário comercial para tirar dúvidas de uso e ajudar você a começar."
     },
     {
-      title: "Diretório Premium",
-      desc: "Destaque sua marca em nosso diretório exclusivo. Conecte-se com outros empreendedores de elite e amplie sua rede de negócios."
+      title: "Acesso antecipado a novidades",
+      desc: "No plano Premium, você recebe acesso antecipado a novos recursos conforme eles forem lançados."
     }
   ];
 
@@ -700,7 +697,7 @@ function TrustSection() {
             <span className="text-[#00f5d4]">Diferencial Premium</span>
           </h2>
           <p className="text-xl text-gray-400">
-            Não vendemos apenas software, entregamos o caminho para o seu resultado.
+            Ferramentas práticas para organizar seu negócio, sem promessas exageradas.
           </p>
         </div>
 
@@ -744,7 +741,7 @@ function PricingSection() {
         "Dashboard de Performance",
         "Health Score de Dívidas"
       ],
-      cta: "Começar a Operar (Trial)",
+      cta: "Começar teste grátis de 14 dias",
       highlight: false
     },
     {
@@ -760,7 +757,7 @@ function PricingSection() {
         "Painel de Vitórias (Contador)",
         "Suporte Geral 9h-18h"
       ],
-      cta: "Ativar Fluxo ou Agenda Azul",
+      cta: "Começar teste grátis de 14 dias",
       highlight: false
     },
     {
@@ -773,11 +770,10 @@ function PricingSection() {
         "COMBO MASTER: Fluxo + Agenda",
         "Exportação PDF Profissional",
         "Customização de Logo (Marca)",
-        "Assistente Azul: Módulo Completo de Vendas + Follow-up Inteligente",
-        "Backup Semanal Automático",
-        "Agendamento Inteligente"
+        "Assistente Azul: vendas, recuperação e follow-up",
+        "Agenda com mensagens de lembrete pelo WhatsApp (envio assistido)"
       ],
-      cta: "Pagar e Validar",
+      cta: "Começar teste grátis de 14 dias",
       highlight: false
     },
     {
@@ -785,19 +781,17 @@ function PricingSection() {
       price: "R$ 147,90",
       period: "/mês",
       badge: "👑",
-      badgeText: "ELITE DO CRESCIMENTO",
+      badgeText: "MAIS COMPLETO",
       features: [
-        "COMBO PREMIUM: Tudo Liberado",
-        "Assistente Azul: IA de Vendas de Alta Conversão",
-        "Inteligência de Vendas, Campanhas e Monitoramento em Tempo Real",
-        "Gerador de Conteúdo para Status & Scripts de Venda IA",
-        "Inteligência de Crescimento: Dashboards Avançados e Disparos Segmentados",
-        "Consultoria Estratégica de Implantação (Setup)",
-        "Suporte VIP Prioritário (Onboarding)",
-        "Agendamento Inteligente PREMIUM",
-        "Acesso Exclusivo ao Diretório Premium"
+        "Todos os recursos do Pro e do Business",
+        "Assistente Azul: mensagens de venda e cobrança",
+        "Gerador de conteúdo para Status e scripts de venda",
+        "Dashboards avançados e relatórios de crescimento",
+        "Suporte por WhatsApp em horário comercial",
+        "Acesso antecipado a novos recursos",
+        "Agenda com mensagens de lembrete pelo WhatsApp (envio assistido)"
       ],
-      cta: "Ativar Assistente Azul Premium",
+      cta: "Começar teste grátis de 14 dias",
       highlight: true
     }
   ];
@@ -887,7 +881,7 @@ function PricingSection() {
           transition={{ duration: 0.6 }}
           className="text-center text-gray-500 text-sm italic mt-12"
         >
-          Sua empresa no topo: Do controle financeiro à IA de vendas. Cancele quando quiser, sem contratos abusivos.
+          Sua empresa no topo: do controle financeiro à cobrança organizada. Cancele quando quiser, sem fidelidade.
         </motion.p>
       </motion.div>
     </section>
@@ -901,7 +895,7 @@ function SecurityComplianceSection() {
   const pillars = [
     {
       title: "Controle Humano",
-      desc: "Seja no Fluxo, na Agenda ou nas campanhas do Assistente Azul, a palavra final é sempre sua. Tecnologia que assiste, não que substitui.",
+      desc: "Seja no Fluxo ou na Agenda, a palavra final é sempre sua. Tecnologia que assiste, não que substitui.",
       icon: "🛡️"
     },
     {
@@ -910,8 +904,8 @@ function SecurityComplianceSection() {
       icon: "⚖️"
     },
     {
-      title: "LGPD Compliant",
-      desc: "Arquitetura de dados segura: Do seu financeiro aos scripts de venda, todos os dados são protegidos conforme a Lei Geral de Proteção de Dados.",
+      title: "Proteção de dados (LGPD)",
+      desc: "Seus dados e os dos seus clientes são tratados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Veja os detalhes na nossa Política de Privacidade, no rodapé desta página.",
       icon: "🔐"
     },
     {
@@ -936,7 +930,7 @@ function SecurityComplianceSection() {
           transition={{ duration: 0.6 }}
           className="text-4xl md:text-5xl font-bold text-center mb-4"
         >
-          <span className="text-[#00f5d4]">Operação Blindada.</span> Segurança total para o seu negócio.
+          <span className="text-[#00f5d4]">Você no controle.</span> Organização com responsabilidade.
         </motion.h2>
 
         {/* Subtítulo */}
@@ -987,7 +981,7 @@ function SecurityComplianceSection() {
           className="mt-16 text-center"
         >
           <p className="text-gray-400 mb-6 text-lg">
-            Pronto para operação sem riscos e com total conformidade?
+            Pronto para organizar sua operação com controle e conformidade?
           </p>
           <a
             href={CTA_URL}
@@ -1001,102 +995,9 @@ function SecurityComplianceSection() {
   );
 }
 
-// ============================================
-// COMPONENTE: SEÇÃO DE DEPOIMENTOS
-// ============================================
-function TestimonialsSection() {
-  const testimonials = [
-    {
-      initials: "AP",
-      name: "Ana Paula",
-      role: "Esteticista — BH/MG",
-      text: "O Fluxo Azul transformou minha gestão financeira, mas o Assistente Azul foi o diferencial. Ele escreve os scripts de venda que meus clientes amam. Recuperei R$ 2.300 no primeiro mês com a automação de cobrança!",
-      gradient: "from-[#00f5d4]/10 to-transparent"
-    },
-    {
-      initials: "RS",
-      name: "Roberto Silva",
-      role: "Mecânico — Oficina própria",
-      text: "A Agenda Azul acabou com os buracos na minha agenda. O sistema organiza tudo e o Fluxo Azul garante que eu saiba exatamente o que entra e sai. Simples, rápido e muito eficiente.",
-      gradient: "from-[#00f5d4]/10 to-transparent"
-    },
-    {
-      initials: "MC",
-      name: "Mariana Costa",
-      role: "Advogada — Escritório solo",
-      text: "Eu não tinha visibilidade do meu caixa. Com o dashboard do Fluxo Azul descobri R$ 4.500 em atraso. Agora, uso o Assistente Azul para monitorar status e manter meus contratos em dia. Essencial para quem trabalha sozinho.",
-      gradient: "from-[#00f5d4]/10 to-transparent"
-    }
-  ];
+// Seção de depoimentos removida na Fase 1 (os depoimentos anteriores não tinham comprovação).
+// Voltar a incluir somente com depoimentos reais e autorização por escrito dos clientes.
 
-  return (
-    <section id="depoimentos" className="py-20 px-6 bg-[#0a0a0a] border-t border-gray-800">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Subtítulo */}
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center text-[#00f5d4] font-semibold text-sm tracking-widest uppercase mb-4"
-        >
-          — DEPOIMENTOS
-        </motion.p>
-
-        {/* Título */}
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-5xl font-bold text-center mb-16"
-        >
-          Quem usa, não consegue mais parar
-        </motion.h2>
-
-        {/* Grid de Depoimentos */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -5, borderColor: '#00f5d4' }}
-              className={`p-8 rounded-2xl border border-gray-800 bg-gradient-to-br ${testimonial.gradient} bg-[#111] transition-all flex flex-col`}
-            >
-              {/* Estrelas */}
-              <div className="flex gap-1 mb-6">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-orange-500 text-xl">★</span>
-                ))}
-              </div>
-
-              {/* Texto do Depoimento */}
-              <p className="text-gray-300 leading-relaxed mb-8 flex-grow text-sm">
-                "{testimonial.text}"
-              </p>
-
-              {/* Rodapé com Avatar + Nome + Cargo */}
-              <div className="flex items-center gap-4 pt-6 border-t border-gray-800">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00f5d4] to-[#00d4a8] flex items-center justify-center flex-shrink-0">
-                  <span className="text-black font-bold text-sm">{testimonial.initials}</span>
-                </div>
-                <div>
-                  <p className="font-semibold text-white text-sm">{testimonial.name}</p>
-                  <p className="text-gray-500 text-xs">{testimonial.role}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
 
 // ============================================
 // COMPONENTE: FAQ AMPLIADO
@@ -1111,23 +1012,23 @@ function FAQSection() {
     },
     {
       q: "É seguro? Vocês cumprem LGPD?",
-      a: "Sim! Somos 100% LGPD compliant. Todos os dados são criptografados e protegidos com os padrões mais rigorosos de segurança da indústria."
+      a: "Tratamos os dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Os dados ficam armazenados em servidores seguros e você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento. Veja nossa Política de Privacidade no rodapé desta página."
     },
     {
       q: "Preciso saber de tecnologia para usar?",
-      a: "Não. A Fluxo Azul é intuitiva e plug-and-play. Se contratar o Premium, oferecemos suporte de implantação passo a passo para deixar tudo pronto para você."
+      a: "Não. O Ecossistema Azul foi feito para ser simples de usar, e você conta com suporte por WhatsApp em horário comercial para tirar dúvidas."
     },
     {
       q: "Tem garantia?",
       a: "Claro! Oferecemos 14 dias de teste completamente grátis, sem compromisso. Se não gostar, cancela sem perder nada."
     },
     {
-      q: "Como funciona a Consultoria Premium?",
-      a: "Ao assinar o plano Premium, você garante 1 hora de treinamento exclusivo. Nosso time te ensina, passo a passo, como dominar o Fluxo Azul, a Agenda Azul e o Assistente Azul. Você aprenderá a configurar sua operação de forma eficiente para ganhar escala e autonomia total no uso das ferramentas."
+      q: "Como funciona o suporte?",
+      a: "O suporte é pelo WhatsApp, em horário comercial. Você tira dúvidas de uso do Fluxo Azul, da Agenda Azul e do Assistente Azul e recebe orientação para configurar sua operação no seu ritmo."
     },
     {
       q: "Posso migrar de plano conforme minha empresa cresce?",
-      a: "Sim! Você pode fazer upgrade ou downgrade do seu plano a qualquer momento. Sua faturação será ajustada proporcionalmente."
+      a: "Sim! Fale com o suporte pelo WhatsApp para trocar de plano. A cobrança é ajustada conforme o novo plano escolhido."
     },
     {
       q: "Como funciona o pagamento após o trial?",
@@ -1309,9 +1210,19 @@ function Footer() {
               href={CTA_URL}
               className="text-[#00f5d4] font-semibold hover:underline transition-all inline-flex items-center gap-2 text-sm md:text-base"
             >
-              💬 Ainda tem dúvidas? Fale direto com o fundador
+              ⚡ Acessar o Ecossistema Azul
             </a>
           </motion.div>
+        </div>
+
+        {/* Links legais */}
+        <div className="mt-8 pt-6 border-t border-gray-800 flex flex-wrap justify-center gap-6 text-sm">
+          <a href="/termos" className="text-gray-400 hover:text-[#00f5d4] transition-colors">
+            Termos de Uso
+          </a>
+          <a href="/privacidade" className="text-gray-400 hover:text-[#00f5d4] transition-colors">
+            Política de Privacidade
+          </a>
         </div>
       </motion.div>
     </footer>
@@ -1335,7 +1246,6 @@ export default function LandingPage() {
       <TrustSection />
       <PricingSection />
       <SecurityComplianceSection />
-      <TestimonialsSection />
       <FAQSection />
       <ClosingSection />
       <Footer />

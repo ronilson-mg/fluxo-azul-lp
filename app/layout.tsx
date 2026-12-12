@@ -14,14 +14,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Fluxo Azul - Ecossistema de Vendas e Gestão Financeira",
-  description: "Transforme sua operação em uma máquina de vendas. Fluxo financeiro, agendamento inteligente e IA de vendas em um só lugar. Teste grátis por 14 dias.",
-  keywords: "Fluxo Azul, gestão financeira, agendamento inteligente, IA de vendas, software SaaS",
+  description: "Transforme sua operação em uma máquina de vendas. Fluxo financeiro, agendamento e cobrança por WhatsApp em um só lugar. Teste grátis por 14 dias.",
+  keywords: "Fluxo Azul, gestão financeira, agendamento, cobrança WhatsApp, software SaaS",
   authors: [{ name: "Fluxo Azul" }],
   openGraph: {
     type: "website",
     title: "Fluxo Azul - Ecossistema de Vendas e Gestão Financeira",
     description: "Transforme sua operação em uma máquina de vendas. Teste grátis por 14 dias.",
-    url: "https://fluxo-azul.vercel.app",
+    url: "https://fluxo-azul-lp.vercel.app",
   },
 };
 
