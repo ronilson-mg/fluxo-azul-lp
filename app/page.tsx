@@ -739,7 +739,7 @@ function PricingSection() {
         "Cobranças ilimitadas",
         "Mensagens WhatsApp + Pix",
         "Dashboard de Performance",
-        "Health Score de Dívidas"
+        "Saúde da Carteira"
       ],
       cta: "Começar teste grátis de 14 dias",
       highlight: false
@@ -754,7 +754,7 @@ function PricingSection() {
         "Clientes ILIMITADOS",
         "Módulo Único: Fluxo OU Agenda",
         "Assistente Azul: Funcionalidades essenciais de Recuperação",
-        "Painel de Vitórias (Contador)",
+        "Impacto Financeiro (Contador)",
         "Suporte Geral 9h-18h"
       ],
       cta: "Começar teste grátis de 14 dias",
