@@ -1032,7 +1032,7 @@ function FAQSection() {
     },
     {
       q: "Como funciona o pagamento após o trial?",
-      a: "Após os 14 dias, você escolhe o plano ideal e paga via Pix mensalmente. O processo é simples e direto pelo WhatsApp. Não há cobrança automática — você renova quando quiser."
+      a: "Após os 14 dias, você escolhe o plano ideal e assina no cartão recorrente via Mercado Pago. O processo é simples e direto pelo WhatsApp. Não há cobrança automática — você renova quando quiser."
     }
   ];
 
