@@ -1238,6 +1238,17 @@ export default function LandingPage() {
     <main className="bg-[#050505] text-gray-100 overflow-x-hidden selection:bg-[#00f5d4] selection:text-black">
       <Header />
       <HeroSection />
+      <section className="bg-[#050505] px-4 py-16 md:py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="mb-8 text-3xl font-bold tracking-tight text-white md:text-4xl">
+            Veja como funciona em <span className="text-[#00f5d4]">50 segundos</span>
+          </h2>
+          <video controls playsInline preload="metadata" className="mx-auto max-h-[80vh] w-full max-w-4xl rounded-2xl border border-gray-800 bg-black shadow-2xl">
+            <source src="/video-fluxo-azul-web-vertical.mp4" media="(max-width: 640px)" type="video/mp4" />
+            <source src="/video-fluxo-azul-web-horizontal.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
       <ProblemSection />
       <HowItWorksSection />
       <EcosystemSection />
@@ -1252,3 +1263,4 @@ export default function LandingPage() {
     </main>
   );
 }
+      
