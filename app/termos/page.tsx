@@ -48,7 +48,7 @@ export default function TermosDeUso() {
           <h2 className="text-2xl font-bold mb-3">4. Pagamento e renovação</h2>
           <p className="text-gray-400 leading-relaxed">
             A assinatura é mensal e renovável. O pagamento é feito pelos meios informados no aplicativo no
-            momento da contratação (PIX ou cartão). Não há cobrança automática sem a sua autorização. Se o
+            momento da contratação no cartão recorrente via Mercado Pago, com renovação automática autorizada na contratação (a assinatura não é cobrada via Pix). Se o
             pagamento não for confirmado até o vencimento, o acesso aos recursos pagos pode ser suspenso
             até a regularização. O cancelamento pode ser solicitado a qualquer momento pelo suporte, e o
             acesso continua até o fim do período já pago.
