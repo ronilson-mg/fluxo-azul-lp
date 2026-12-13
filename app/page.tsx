@@ -768,7 +768,7 @@ function PricingSection() {
       badgeText: "RECOMENDADO CRESCIMENTO",
       features: [
         "COMBO MASTER: Fluxo + Agenda",
-        "Exportação PDF Profissional",
+        "Exportação CSV Profissional",
         "Customização de Logo (Marca)",
         "Assistente Azul: vendas, recuperação e follow-up",
         "Agenda com mensagens de lembrete pelo WhatsApp (envio assistido)"
