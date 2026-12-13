@@ -1032,7 +1032,7 @@ function FAQSection() {
     },
     {
       q: "Como funciona o pagamento após o trial?",
-      a: "Após os 14 dias, você escolhe o plano ideal e assina no cartão recorrente via Mercado Pago. O processo é simples e direto pelo WhatsApp. Não há cobrança automática — você renova quando quiser."
+      a: "Após os 14 dias, você escolhe o plano e assina com cobrança mensal recorrente no cartão via Mercado Pago, direto no app. A assinatura renova automaticamente todo mês até você cancelar no app — sem multa e sem fidelidade; ao cancelar, o acesso continua até o fim do ciclo já pago. Se desistir em até 7 dias corridos da primeira assinatura, devolvemos o valor integral."
     }
   ];
 
