@@ -771,7 +771,7 @@ function PricingSection() {
         "Exportação CSV Profissional",
         "Customização de Logo (Marca)",
         "Assistente Azul: vendas, recuperação e follow-up",
-        "Agenda com mensagens de lembrete pelo WhatsApp (envio assistido)"
+        "Agenda Azul com agendamento pelo link e mensagem de confirmação preparada para WhatsApp"
       ],
       cta: "Começar teste grátis de 14 dias",
       highlight: false
@@ -789,7 +789,7 @@ function PricingSection() {
         "Dashboards avançados e relatórios de crescimento",
         "Suporte por WhatsApp em horário comercial",
         "Acesso antecipado a novos recursos",
-        "Agenda com mensagens de lembrete pelo WhatsApp (envio assistido)"
+        "Agenda Azul com agendamento pelo link e mensagem de confirmação preparada para WhatsApp"
       ],
       cta: "Começar teste grátis de 14 dias",
       highlight: true
