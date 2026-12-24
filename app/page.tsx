@@ -382,7 +382,7 @@ function EcosystemSection() {
     {
       title: "Assistente Azul",
       subtitle: "Mensagens de Venda e Cobrança",
-      desc: "Gera mensagens de cobrança, reativação e venda para você revisar e enviar pelo WhatsApp, com a chave Pix do seu negócio.",
+      desc: "Painel de métricas e mensagens preparadas de cobrança, reativação e venda para você revisar e enviar pelo WhatsApp, com a chave Pix do seu negócio.",
       icon: "🤖"
     }
   ];
@@ -569,7 +569,7 @@ function FeaturesSection() {
     },
     {
       title: "Assistente de Vendas",
-      desc: "Crie mensagens de venda e cobrança personalizadas. O Assistente Azul prepara o texto, você revisa e envia pelo WhatsApp.",
+      desc: "Painel de métricas com mensagens preparadas de venda e cobrança para revisar e enviar. O Assistente Azul prepara o texto, você revisa e envia pelo WhatsApp.",
       icon: "🤖"
     },
     {
@@ -1020,7 +1020,7 @@ function FAQSection() {
     },
     {
       q: "Tem garantia?",
-      a: "Claro! Oferecemos 14 dias de teste completamente grátis, sem compromisso. Se não gostar, cancela sem perder nada."
+      a: "Sim. Você tem 14 dias de teste grátis, sem cartão, e garantia de 7 dias na primeira assinatura, com devolução integral do valor pago. Se não gostar, cancela sem perder nada."
     },
     {
       q: "Como funciona o suporte?",
