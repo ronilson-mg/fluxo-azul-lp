@@ -6,6 +6,7 @@ import { ChevronDown } from 'react-feather';
 // ============================================
 // CONSTANTES
 // ============================================
+// O app não lê parâmetro de plano/cadastro na URL (Auth.tsx só trata type=recovery):// os CTAs levam direto à tela de acesso/cadastro do app, e o plano é escolhido lá dentro.
 const CTA_URL = "https://fluxo-azul-new.vercel.app/";
 
 // ============================================
@@ -741,13 +742,13 @@ function PricingSection() {
         "Dashboard de Performance",
         "Saúde da Carteira"
       ],
-      cta: "Começar teste grátis de 14 dias",
+      cta: "Criar conta e testar 14 dias grátis",
       highlight: false
     },
     {
       name: "Pro",
       price: "R$ 69,90",
-      period: "/mês — escolha um módulo",
+      period: "/mês no cartão recorrente — escolha um módulo",
       badge: "🚀",
       badgeText: "MAIS POPULAR",
       features: [
@@ -757,32 +758,34 @@ function PricingSection() {
         "Impacto Financeiro (Contador)",
         "Suporte Geral 9h-18h"
       ],
-      cta: "Começar teste grátis de 14 dias",
+      cta: "Criar conta e testar 14 dias grátis",
       highlight: false
     },
     {
       name: "Business",
       price: "R$ 97,90",
-      period: "/mês",
+      period: "/mês no cartão recorrente",
       badge: "💎",
       badgeText: "RECOMENDADO CRESCIMENTO",
       features: [
+        "Clientes ILIMITADOS",
         "COMBO MASTER: Fluxo + Agenda",
         "Exportação CSV Profissional",
         "Customização de Logo (Marca)",
         "Assistente Azul: vendas, recuperação e follow-up",
         "Agenda Azul com agendamento pelo link e mensagem de confirmação preparada para WhatsApp"
       ],
-      cta: "Começar teste grátis de 14 dias",
+      cta: "Criar conta e testar 14 dias grátis",
       highlight: false
     },
     {
       name: "Premium",
       price: "R$ 147,90",
-      period: "/mês",
+      period: "/mês no cartão recorrente",
       badge: "👑",
       badgeText: "MAIS COMPLETO",
       features: [
+        "Clientes ILIMITADOS",
         "Todos os recursos do Pro e do Business",
         "Assistente Azul: mensagens de venda e cobrança",
         "Gerador de conteúdo para Status e scripts de venda",
@@ -791,7 +794,7 @@ function PricingSection() {
         "Acesso antecipado a novos recursos",
         "Agenda Azul com agendamento pelo link e mensagem de confirmação preparada para WhatsApp"
       ],
-      cta: "Começar teste grátis de 14 dias",
+      cta: "Criar conta e testar 14 dias grátis",
       highlight: true
     }
   ];
@@ -808,7 +811,7 @@ function PricingSection() {
           Escada de Valor
         </h2>
         <p className="text-center text-gray-400 mb-16 text-lg">
-          Escolha o plano perfeito para sua empresa
+          14 dias grátis, sem cartão. Depois, os planos pagos têm cobrança mensal recorrente no cartão via Mercado Pago — sem Pix mensal.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -881,7 +884,7 @@ function PricingSection() {
           transition={{ duration: 0.6 }}
           className="text-center text-gray-500 text-sm italic mt-12"
         >
-          Sua empresa no topo: do controle financeiro à cobrança organizada. Cancele quando quiser, sem fidelidade.
+          Planos pagos: cobrança mensal recorrente no cartão via Mercado Pago, com renovação automática até o cancelamento (sem Pix mensal). Cancele quando quiser, sem fidelidade ou multa; o acesso continua até o fim do ciclo já pago. Garantia de 7 dias corridos na primeira assinatura, com reembolso integral.
         </motion.p>
       </motion.div>
     </section>
@@ -1018,6 +1021,7 @@ function FAQSection() {
       q: "Preciso saber de tecnologia para usar?",
       a: "Não. O Ecossistema Azul foi feito para ser simples de usar, e você conta com suporte por WhatsApp em horário comercial para tirar dúvidas."
     },
+    { q: "Posso cancelar quando quiser?", a: "Sim. Não há fidelidade nem multa: você cancela quando quiser e o acesso continua até o fim do ciclo mensal já pago, sem novas cobranças depois disso." },
     {
       q: "Tem garantia?",
       a: "Sim. Você tem 14 dias de teste grátis, sem cartão, e garantia de 7 dias na primeira assinatura, com devolução integral do valor pago. Se não gostar, cancela sem perder nada."
