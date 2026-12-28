@@ -10,7 +10,7 @@ export default function TermosDeUso() {
 
         <h1 className="text-4xl font-bold mt-8 mb-4">Termos de Uso</h1>
         <p className="text-gray-500 text-sm mb-10">
-          Ecossistema Azul — Fluxo Azul e Agenda Azul. Última atualização: 10 de dezembro de 2026.
+          Ecossistema Azul — Fluxo Azul e Agenda Azul. Última atualização: 28 de dezembro de 2026.
         </p>
 
         <section className="mb-8">
@@ -38,7 +38,7 @@ export default function TermosDeUso() {
           <h2 className="text-2xl font-bold mb-3">3. Planos e preços</h2>
           <p className="text-gray-400 leading-relaxed">
             Os planos e preços vigentes são os publicados na página inicial (Trial de 14 dias, Pro, Business
-            e Premium). O Trial é gratuito por 14 dias, limitado a 5 clientes, e não exige cartão. Não há
+            e Premium). O Trial é gratuito por 14 dias, limitado a 5 clientes, e não exige cartão. Nos planos pagos (Pro, Business e Premium), os clientes são ilimitados. Não há
             fidelidade: você pode trocar de plano ou cancelar a qualquer momento. Mudanças de preço serão
             comunicadas com antecedência e só valem para o período seguinte.
           </p>
@@ -47,18 +47,18 @@ export default function TermosDeUso() {
         <section className="mb-8">
           <h2 className="text-2xl font-bold mb-3">4. Pagamento e renovação</h2>
           <p className="text-gray-400 leading-relaxed">
-            A assinatura é mensal e renovável. O pagamento é feito pelos meios informados no aplicativo no
-            momento da contratação no cartão recorrente via Mercado Pago, com renovação automática autorizada na contratação (a assinatura não é cobrada via Pix). Se o
+            A assinatura é mensal e renovável. O pagamento é feito no aplicativo, no momento da contratação, no
+            cartão recorrente via Mercado Pago (sem Pix mensal), com renovação automática autorizada na contratação (a assinatura não é cobrada via Pix). Se o
             pagamento não for confirmado até o vencimento, o acesso aos recursos pagos pode ser suspenso
-            até a regularização. O cancelamento pode ser solicitado a qualquer momento pelo suporte, e o
+            até a regularização. Você pode cancelar quando quiser, sem fidelidade ou multa, pelo aplicativo ou pelo suporte, e o
             acesso continua até o fim do período já pago.
           </p>
         </section>
 
         <section className="mb-8">
-          <h2 className="text-2xl font-bold mb-3">5. Desistência em 7 dias</h2>
+          <h2 className="text-2xl font-bold mb-3">5. Garantia de desistência em 7 dias na primeira assinatura</h2>
           <p className="text-gray-400 leading-relaxed">
-            Você pode desistir da contratação em até 7 dias corridos contados da assinatura, conforme o
+            Você pode desistir da contratação em até 7 dias corridos contados da primeira assinatura, conforme o
             art. 49 do Código de Defesa do Consumidor, com reembolso integral do valor pago, desde que o
             pedido seja feito dentro do prazo pelo suporte.
           </p>
