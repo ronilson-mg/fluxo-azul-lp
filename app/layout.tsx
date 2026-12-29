@@ -13,17 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fluxo Azul para Clínicas de Estética - Agenda, Pacotes e Pagamentos",
+  title: "Fluxo Azul para Clínicas de Estética - Agenda e Parcelas Organizadas",
   description:
-    "Agenda, pacotes e pagamentos da sua clínica de estética em um só lugar. Mensagens preparadas para você revisar e enviar, sem robô. Teste grátis por 14 dias, sem cartão.",
+    "Agenda confirmada e parcelas organizadas da sua clínica de estética em um só lugar. Scripts prontos para você revisar e enviar, sem IA. Teste grátis por 14 dias, sem cartão.",
   keywords:
-    "Fluxo Azul, clínica de estética, agenda para clínica de estética, pacotes de estética, pagamentos, parcelas, mensagens WhatsApp",
+    "Fluxo Azul, clínica de estética, agenda para clínica de estética, parcelas organizadas, scripts WhatsApp",
   authors: [{ name: "Fluxo Azul" }],
   openGraph: {
     type: "website",
-    title: "Fluxo Azul para Clínicas de Estética - Agenda, Pacotes e Pagamentos",
+    title: "Fluxo Azul para Clínicas de Estética - Agenda e Parcelas Organizadas",
     description:
-      "Menos faltas, pacotes e parcelas sob controle e mensagens preparadas para você revisar e enviar. Teste grátis por 14 dias.",
+      "Menos faltas, parcelas organizadas e scripts prontos para você revisar e enviar, sem IA. Teste grátis por 14 dias.",
     url: "https://fluxo.vendaazul.com.br",
   },
 };
