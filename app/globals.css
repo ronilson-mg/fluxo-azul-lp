@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/* Fluxo Azul — Premium Dark: grafite, branco gelo, turquesa #14B8A6 e roxo. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --grafite: #111827;
+  --branco-gelo: #f8fafc;
+  --turquesa: #14b8a6;
+  --roxo: #8b5cf6;
 }
 
 @theme inline {
@@ -12,15 +17,43 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #0f172a;
+  color: var(--branco-gelo);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+::selection { background: var(--roxo); color: var(--branco-gelo); }
+input[type="range"] { accent-color: var(--turquesa); }
+
+main.bg-white {
+  background: radial-gradient(900px 480px at 85% -10%, rgba(139, 92, 246, .28), transparent 60%), radial-gradient(800px 420px at -10% 10%, rgba(20, 184, 166, .22), transparent 55%), linear-gradient(180deg, #0f172a 0%, var(--grafite) 100%) !important;
+  color: var(--branco-gelo) !important;
+}
+main .bg-white { background-color: rgba(30, 41, 59, .92) !important; }
+main .bg-slate-50 { background-color: rgba(17, 24, 39, .72) !important; }
+main .bg-white\/90 { background-color: rgba(15, 23, 42, .9) !important; }
+main .bg-gradient-to-b { background-image: radial-gradient(760px 420px at 80% 0%, rgba(139, 92, 246, .3), transparent 60%), radial-gradient(700px 400px at 0% 20%, rgba(20, 184, 166, .24), transparent 55%), linear-gradient(180deg, #0f172a, var(--grafite)) !important; }
+main .bg-blue-50 { background-color: rgba(20, 184, 166, .12) !important; }
+main .bg-blue-100 { background-color: rgba(20, 184, 166, .18) !important; }
+main .bg-blue-600 { background-color: var(--turquesa) !important; background-image: linear-gradient(135deg, var(--turquesa) 0%, #0d9488 55%, var(--roxo) 135%) !important; }
+main .hover\:bg-blue-700:hover { filter: brightness(1.12); }
+main .text-blue-600, main .text-blue-700 { color: var(--turquesa) !important; }
+main .hover\:text-blue-700:hover { color: #5eead4 !important; }
+main .text-blue-100 { color: #e2e8f0 !important; }
+main .border-blue-600 { border-color: var(--turquesa) !important; }
+main .ring-blue-100 { --tw-ring-color: rgba(20, 184, 166, .35) !important; }
+main .shadow-blue-200, main .shadow-blue-300 { --tw-shadow-color: rgba(20, 184, 166, .35) !important; }
+main a.bg-white { background-color: var(--branco-gelo) !important; color: #0f766e !important; }
+main a.bg-white:hover { background-color: #ccfbf1 !important; }
+main .text-slate-900, main .text-slate-800, main .text-slate-700 { color: var(--branco-gelo) !important; }
+main .text-slate-600, main .text-slate-500 { color: #cbd5e1 !important; }
+main .text-slate-400 { color: #94a3b8 !important; }
+main .border-slate-100, main .border-slate-200, main .border-slate-300 { border-color: rgba(148, 163, 184, .24) !important; }
+main .shadow-sm, main .shadow-lg, main .shadow-xl { box-shadow: 0 24px 60px rgba(0, 0, 0, .38) !important; }
+main .bg-emerald-50 { background-color: rgba(20, 184, 166, .16) !important; }
+main .text-emerald-700 { color: #5eead4 !important; }
+main .bg-amber-50 { background-color: rgba(139, 92, 246, .18) !important; }
+main .text-amber-700 { color: #c4b5fd !important; }
+main .bg-rose-50 { background-color: rgba(139, 92, 246, .14) !important; }
+main .text-rose-700 { color: #fda4af !important; }
