@@ -57,3 +57,20 @@ main .bg-amber-50 { background-color: rgba(139, 92, 246, .18) !important; }
 main .text-amber-700 { color: #c4b5fd !important; }
 main .bg-rose-50 { background-color: rgba(139, 92, 246, .14) !important; }
 main .text-rose-700 { color: #fda4af !important; }
+/* Polimento visual: organizacao, movimento suave e paleta da marca */
+html{scroll-behavior:smooth}
+::selection{background:#14b8a6;color:#04121a}
+header{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a,button{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease,border-color .25s ease}
+a:hover,button:hover{filter:brightness(1.07)}
+a:active,button:active{transform:translateY(1px) scale(.99)}
+:focus-visible{outline:3px solid #14b8a6;outline-offset:3px;border-radius:8px}
+@keyframes faRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes faGlow{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
+h1,h2{animation:faRise .8s ease both}
+article,section [class*="rounded"]{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+article:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(20,184,166,.18),0 0 0 1px rgba(20,184,166,.30)}
+video,iframe{transition:transform .35s ease,box-shadow .35s ease}
+video:hover,iframe:hover{box-shadow:0 24px 60px rgba(139,92,246,.25)}
+a[href*="wa.me"],a[href*="whatsapp"]{animation:faGlow 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}article:hover{transform:none}}
