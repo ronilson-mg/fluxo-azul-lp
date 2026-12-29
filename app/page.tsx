@@ -1,1270 +1,258 @@
 "use client";
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronDown } from 'react-feather';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { ChevronDown } from "react-feather";
 
-// ============================================
-// CONSTANTES
-// ============================================
-// O app não lê parâmetro de plano/cadastro na URL (Auth.tsx só trata type=recovery):// os CTAs levam direto à tela de acesso/cadastro do app, e o plano é escolhido lá dentro.
+// O app não lê parâmetro de plano/cadastro na URL: os CTAs levam à tela de
+// acesso/cadastro do app, e o plano é escolhido lá dentro.
 const CTA_URL = "https://fluxo-azul-new.vercel.app/";
 
-// ============================================
-// COMPONENTE: HEADER/NAVEGAÇÃO
-// ============================================
+const dores = [
+  { icon: "🗓️", title: "A paciente falta e o horário fica vazio", text: "Sem confirmação organizada, a falta só aparece na hora do atendimento — e aquele horário, que poderia ter sido de outra paciente, vira prejuízo." },
+  { icon: "📦", title: "O pacote vendido se perde no controle", text: "Quantas sessões a paciente já fez? Quantas ainda restam? Quando o pacote fica na planilha, no caderno ou na memória, a clínica perde o fio da meada." },
+  { icon: "💸", title: "A parcela vence e ninguém cobra a tempo", text: "Pacote parcelado sem acompanhamento vira parcela esquecida. Cobrar depois, sem registro do que já foi pago, é constrangedor para você e para a paciente." },
+];
+
+const modulos = [
+  { icon: "💰", name: "Fluxo", tag: "Pacotes e pagamentos", text: "O financeiro da clínica em um só lugar: pacotes vendidos, sessões realizadas e restantes, parcelas pagas e a vencer, e quem está em atraso.", items: ["Pacotes e parcelas sob controle", "Cobrança organizada, sem constrangimento", "Visão clara do que entra e do que falta"] },
+  { icon: "🗓️", name: "Agenda", tag: "Horários e confirmações", text: "Sua agenda de atendimentos com link de agendamento e confirmação para a paciente, para reduzir faltas e horários vagos.", items: ["Link de agendamento para compartilhar", "Confirmação de presença da paciente", "Menos faltas, menos horários perdidos"] },
+  { icon: "💬", name: "Assistente", tag: "Mensagens preparadas", text: "Mensagens prontas para confirmar horário, lembrar a sessão do pacote e cobrar a parcela — você revisa e envia pelo seu WhatsApp.", items: ["Mensagens preparadas, sem robô", "Sem IA: quem fala com a paciente é você", "Você revisa antes de enviar"] },
+];
+
+const passos = [
+  { title: "Cadastre a paciente", text: "Registre a paciente e o pacote que ela comprou, com sessões e parcelas." },
+  { title: "Agende e confirme", text: "Marque as sessões na Agenda e confirme a presença antes do atendimento." },
+  { title: "Acompanhe o pacote", text: "Veja sessões feitas e restantes e as parcelas pagas ou em atraso no Fluxo." },
+  { title: "Envie a mensagem preparada", text: "O Assistente deixa a mensagem pronta; você revisa e envia pelo seu WhatsApp." },
+];
+
+const beneficios = [
+  { icon: "✅", title: "Menos faltas", text: "Confirmação de presença organizada para o horário não ficar vazio." },
+  { icon: "📦", title: "Pacote sempre em dia", text: "Sessões realizadas e restantes visíveis, sem planilha e sem achismo." },
+  { icon: "💳", title: "Parcela sob controle", text: "Quem pagou, quem vence e quem atrasou — em um só lugar." },
+  { icon: "💬", title: "Mensagem sem robô", text: "Texto preparado para você revisar e enviar. Sem IA falando pela sua clínica." },
+  { icon: "📊", title: "Financeiro da clínica", text: "Entradas, saídas e resultado do mês sem fechar o dia na calculadora." },
+  { icon: "📱", title: "Funciona no celular", text: "Acompanhe agenda, pacotes e pagamentos de onde você estiver." },
+];
+
+const planos = [
+  { name: "Trial", price: "R$ 0", period: "/14 dias", desc: "Teste grátis por 14 dias, sem cartão. Sem compromisso, cancele quando quiser.", features: ["Acesso a todos os módulos", "Até 5 pacientes", "Fluxo + Agenda + Assistente", "Sem cartão de crédito"], cta: "Começar teste grátis", destaque: false },
+  { name: "Pro", price: "R$ 69,90", period: "/mês", desc: "Um módulo para organizar a clínica: Fluxo ou Agenda.", features: ["Pacientes ilimitadas", "1 módulo: Fluxo ou Agenda", "Mensagens preparadas para WhatsApp", "Suporte por e-mail"], cta: "Assinar o Pro", destaque: false },
+  { name: "Business", price: "R$ 97,90", period: "/mês", desc: "O combo Fluxo + Agenda: pacotes, pagamentos e horários trabalhando juntos.", features: ["Pacientes ilimitadas", "Combo: Fluxo + Agenda", "Mensagens preparadas para WhatsApp", "Suporte prioritário"], cta: "Assinar o Business", destaque: true },
+  { name: "Premium", price: "R$ 147,90", period: "/mês", desc: "O ecossistema completo para a clínica que não quer perder paciente, sessão nem parcela.", features: ["Pacientes ilimitadas", "Todos os módulos: Fluxo + Agenda + Assistente", "Mensagens preparadas para WhatsApp", "Suporte VIP + onboarding personalizado"], cta: "Assinar o Premium", destaque: false },
+];
+
+const faqs = [
+  { q: "O Fluxo Azul serve para a minha clínica de estética?", a: "Sim. O Fluxo Azul foi reposicionado para clínicas de estética: agenda de atendimentos, controle de pacotes e sessões e acompanhamento de parcelas e pagamentos em um só lugar." },
+  { q: "As mensagens são enviadas por robô ou por IA?", a: "Não. Não há robô e não há IA falando com a sua paciente. O Assistente prepara a mensagem — confirmação de horário, lembrete de sessão ou cobrança de parcela — e você revisa e envia pelo seu próprio WhatsApp." },
+  { q: "Como funciona o teste grátis?", a: "Você testa por 14 dias, sem cartão de crédito e sem compromisso, com até 5 pacientes e acesso a todos os módulos. Se fizer sentido para a clínica, escolha um plano; se não, é só não continuar." },
+  { q: "Posso pagar a mensalidade no Pix?", a: "Não. A assinatura mensal é somente no cartão recorrente, via Mercado Pago — sem Pix mensal. Você pode cancelar quando quiser, sem multa." },
+  { q: "Preciso instalar alguma coisa?", a: "Não. O Fluxo Azul funciona no navegador, no computador e no celular, sem instalação." },
+  { q: "Meus dados e os das pacientes estão seguros?", a: "Sim. Usamos criptografia de ponta a ponta, backups automáticos e conformidade com a LGPD. Os dados da sua clínica são seus." },
+];
+
 function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navLinks = ['Benefícios', 'Calculadora', 'Preços', 'FAQ'];
-
+  const [open, setOpen] = useState(false);
+  const links = [
+    { label: "Benefícios", href: "#beneficios" },
+    { label: "Módulos", href: "#modulos" },
+    { label: "Calculadora", href: "#calculadora" },
+    { label: "Preços", href: "#precos" },
+    { label: "FAQ", href: "#faq" },
+  ];
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed w-full z-50 bg-[#050505]/80 backdrop-blur-md border-b border-gray-800 px-4 md:px-6 py-4 flex justify-between items-center"
-    >
-      {/* Logo */}
-      <motion.div
-        whileHover={{ scale: 1.05 }}
-        className="text-xl md:text-2xl font-bold tracking-tighter text-[#00f5d4]"
-      >
-        ⚡ Fluxo Azul
-      </motion.div>
-
-      {/* Links de Navegação (Desktop) */}
-      <div className="hidden md:flex gap-8 text-sm font-medium text-gray-400">
-        {navLinks.map((link) => (
-          <motion.a
-            key={link}
-            href={`#${link.toLowerCase()}`}
-            whileHover={{ color: '#00f5d4' }}
-            className="hover:text-[#00f5d4] transition-colors"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            {link}
-          </motion.a>
-        ))}
+    <nav className="fixed top-0 z-50 w-full border-b border-gray-800 bg-[#050505]/85 px-4 py-4 backdrop-blur-md md:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between">
+        <a href="#" className="text-xl font-bold tracking-tighter text-[#00f5d4] md:text-2xl">⚡ Fluxo Azul</a>
+        <div className="hidden gap-8 text-sm font-medium text-gray-400 md:flex">
+          {links.map((l) => <a key={l.href} href={l.href} className="transition-colors hover:text-[#00f5d4]">{l.label}</a>)}
+        </div>
+        <div className="flex items-center gap-3">
+          <a href={CTA_URL} className="hidden rounded-full bg-[#00f5d4] px-5 py-2 text-sm font-bold text-black transition hover:brightness-110 sm:block">Teste grátis</a>
+          <button aria-label="Abrir menu" onClick={() => setOpen(!open)} className="flex flex-col gap-1.5 md:hidden">
+            <span className="h-0.5 w-6 bg-[#00f5d4]" /><span className="h-0.5 w-6 bg-[#00f5d4]" /><span className="h-0.5 w-6 bg-[#00f5d4]" />
+          </button>
+        </div>
       </div>
-
-      {/* Menu Mobile (Hamburguer) */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="md:hidden flex flex-col gap-1.5 focus:outline-none"
-      >
-        <motion.div
-          animate={{ rotate: mobileMenuOpen ? 45 : 0, y: mobileMenuOpen ? 8 : 0 }}
-          className="w-6 h-0.5 bg-[#00f5d4]"
-        />
-        <motion.div
-          animate={{ opacity: mobileMenuOpen ? 0 : 1 }}
-          className="w-6 h-0.5 bg-[#00f5d4]"
-        />
-        <motion.div
-          animate={{ rotate: mobileMenuOpen ? -45 : 0, y: mobileMenuOpen ? -8 : 0 }}
-          className="w-6 h-0.5 bg-[#00f5d4]"
-        />
-      </motion.button>
-
-      {/* CTA Button */}
-      <motion.a
-        href={CTA_URL}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="hidden sm:block bg-[#00f5d4] text-black px-4 md:px-6 py-2 rounded-lg font-bold transition-all cursor-pointer text-sm md:text-base"
-      >
-        Testar Grátis ⚡
-      </motion.a>
-
-      {/* Menu Mobile */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: mobileMenuOpen ? 1 : 0, y: mobileMenuOpen ? 0 : -20 }}
-        transition={{ duration: 0.3 }}
-        className={`md:hidden absolute top-full left-0 right-0 bg-[#050505] border-b border-gray-800 ${
-          mobileMenuOpen ? 'flex' : 'hidden'
-        }`}
-      >
-        <div className="w-full flex flex-col gap-1 p-4">
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-2 text-gray-400 hover:text-[#00f5d4] hover:bg-[#111] rounded transition-colors text-sm"
-            >
-              {link}
-            </a>
-          ))}
-          <a
-            href={CTA_URL}
-            className="px-4 py-2 mt-2 bg-[#00f5d4] text-black font-bold rounded transition-all text-sm text-center"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Testar Grátis ⚡
-          </a>
+      {open && (
+        <div className="mt-4 flex flex-col gap-3 text-sm text-gray-300 md:hidden">
+          {links.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
+          <a href={CTA_URL} className="font-bold text-[#00f5d4]">Começar teste grátis</a>
         </div>
-      </motion.div>
-    </motion.nav>
+      )}
+    </nav>
   );
 }
 
-// ============================================
-// COMPONENTE: HERO SECTION
-// ============================================
-function HeroSection() {
-  return (
-    <section className="pt-32 pb-20 px-6 text-center min-h-screen flex flex-col justify-center">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-          Organize seu financeiro, sua agenda e{' '}
-          <span className="text-[#00f5d4]">suas cobranças</span>{' '}
-          com o Ecossistema Azul.
-        </h1>
-      </motion.div>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="text-xl text-gray-400 max-w-3xl mx-auto mb-10"
-      >
-        Fluxo financeiro, agendamento e cobrança por WhatsApp em um só lugar. Pare de
-        perder dinheiro e comece a organizar seu negócio hoje mesmo.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        <a
-          href={CTA_URL}
-          className="inline-block bg-[#00f5d4] text-black px-6 sm:px-10 py-3 sm:py-5 rounded-xl font-bold text-base sm:text-lg hover:bg-white transition-all transform hover:scale-105"
-        >
-          Começar com 14 dias grátis — Sem cartão
-        </a>
-      </motion.div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="mt-20"
-      >
-        <ChevronDown className="mx-auto text-[#00f5d4]" size={32} />
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: SEÇÃO O PROBLEMA
-// ============================================
-function ProblemSection() {
-  const painPoints = [
-    {
-      icon: "😰",
-      title: "Vergonha de cobrar",
-      desc: "Você presta um serviço de qualidade, mas trava na hora de pedir o pagamento para não estragar o relacionamento."
-    },
-    {
-      icon: "🗑️",
-      title: "Desorganização total",
-      desc: "Agenda furada e clientes esquecidos. Você perde tempo caçando informações entre WhatsApp, cadernos e memória."
-    },
-    {
-      icon: "💸",
-      title: "Dinheiro invisível",
-      desc: "Você trabalha muito, mas o caixa não fecha. A falta de controle financeiro faz seu dinheiro sumir sem explicação."
-    },
-    {
-      icon: "⚠️",
-      title: "Insegurança operacional",
-      desc: "Medo de errar na comunicação ou ter problemas jurídicos por cobrar da forma errada. Você prefere perder dinheiro a arriscar."
-    }
-  ];
-
-  return (
-    <section className="py-20 px-6 bg-[#050505]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Grid 2 Colunas */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Coluna Esquerda */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Você sabe quanto está <span className="text-[#00f5d4]">perdendo?</span>
-            </h2>
-
-            <p className="text-gray-400 text-lg leading-relaxed mb-8">
-              Todo microempreendedor já passou por isso: agenda bagunçada, clientes que esquecem de pagar e a sensação de que, apesar de todo o trabalho, o lucro simplesmente não aparece.
-            </p>
-
-            <motion.a
-              href={CTA_URL}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block bg-[#00f5d4] text-black px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-white transition-all"
-            >
-              Resolver agora →
-            </motion.a>
-          </motion.div>
-
-          {/* Coluna Direita - Cards Verticais */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-4"
-          >
-            {painPoints.map((point, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.12 }}
-                whileHover={{ x: 8, borderColor: '#00f5d4' }}
-                className="p-6 rounded-xl border border-gray-800 bg-gray-900/50 hover:bg-gray-900 transition-all flex gap-4"
-              >
-                {/* Ícone */}
-                <div className="text-4xl flex-shrink-0 pt-1">
-                  {point.icon}
-                </div>
-
-                {/* Conteúdo */}
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-2">
-                    {point.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    {point.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: SEÇÃO COMO FUNCIONA
-// ============================================
-function HowItWorksSection() {
-  const steps = [
-    {
-      number: "01",
-      title: "Organize sua Agenda",
-      desc: "Use a Agenda Azul para centralizar seus compromissos e nunca mais perder uma oportunidade ou agendamento.",
-      icon: "📅"
-    },
-    {
-      number: "02",
-      title: "Gestão Inteligente",
-      desc: "Com o Fluxo Azul, cadastre seus clientes e tenha visibilidade total do seu financeiro e contas a receber.",
-      icon: "💼"
-    },
-    {
-      number: "03",
-      title: "Mensagens prontas para cobrar e vender",
-      desc: "O Assistente Azul prepara as mensagens ideais para cada cliente. Você só revisa e envia com um clique.",
-      icon: "🤖"
-    },
-    {
-      number: "04",
-      title: "Receba e Cresça",
-      desc: "Cliente pagou? Marque no dashboard, veja seu caixa atualizar e foque no que realmente importa: crescer o seu negócio.",
-      icon: "📈"
-    }
-  ];
-
-  return (
-    <section className="py-20 px-6 bg-[#050505]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Subtítulo */}
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center text-[#00f5d4] font-semibold text-sm tracking-widest uppercase mb-4"
-        >
-          — COMO FUNCIONA
-        </motion.p>
-
-        {/* Título Principal */}
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-5xl font-bold text-center mb-16"
-        >
-          Sua operação em harmonia em <span className="text-[#00f5d4]">4 passos</span>
-        </motion.h2>
-
-        {/* Grid de Passos */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -5, borderColor: '#00f5d4' }}
-              className="p-8 border border-gray-800 rounded-2xl bg-[#0a0a0a] hover:bg-[#111] transition-all flex flex-col relative"
-            >
-              {/* Número do Passo */}
-              <div className="absolute top-4 right-4 text-4xl font-bold text-[#00f5d4]/20">
-                {step.number}
-              </div>
-
-              {/* Ícone */}
-              <div className="text-5xl mb-6">{step.icon}</div>
-
-              {/* Título do Passo */}
-              <h3 className="text-xl font-bold mb-4 text-white pr-8">{step.title}</h3>
-
-              {/* Descrição */}
-              <p className="text-gray-400 leading-relaxed text-sm flex-grow">
-                {step.desc}
-              </p>
-
-              {/* Indicador de Sequência */}
-              {idx < steps.length - 1 && (
-                <div className="mt-6 pt-6 border-t border-gray-800/50">
-                  <div className="text-xs text-gray-600 font-semibold">→ Próximo passo</div>
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: SEÇÃO ECOSSISTEMA (3 EM 1)
-// ============================================
-function EcosystemSection() {
-  const pillars = [
-    {
-      title: "Fluxo Azul",
-      subtitle: "Cérebro Financeiro",
-      desc: "Controle total do seu caixa, gestão de clientes e saúde das suas dívidas em um dashboard intuitivo.",
-      icon: "💰"
-    },
-    {
-      title: "Agenda Azul",
-      subtitle: "Braço Operacional",
-      desc: "Organize seus agendamentos para eliminar buracos na agenda e aumentar sua taxa de ocupação.",
-      icon: "📅"
-    },
-    {
-      title: "Assistente Azul",
-      subtitle: "Mensagens de Venda e Cobrança",
-      desc: "Painel de métricas e mensagens preparadas de cobrança, reativação e venda para você revisar e enviar pelo WhatsApp, com a chave Pix do seu negócio.",
-      icon: "🤖"
-    }
-  ];
-
-  return (
-    <section id="benefícios" className="py-20 px-6">
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="text-4xl md:text-5xl font-bold text-center mb-16"
-      >
-        O Ecossistema Azul: <span className="text-[#00f5d4]">3 em 1</span>
-      </motion.h2>
-
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        {pillars.map((pillar, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: idx * 0.2 }}
-            whileHover={{ borderColor: '#00f5d4', y: -5 }}
-            className="p-8 border border-gray-800 rounded-2xl bg-[#0a0a0a] transition-all cursor-pointer"
-          >
-            <div className="text-5xl mb-4">{pillar.icon}</div>
-            <h3 className="text-2xl font-bold mb-2 text-[#00f5d4]">{pillar.title}</h3>
-            <p className="text-sm text-gray-500 mb-4 font-semibold uppercase tracking-widest">
-              {pillar.subtitle}
-            </p>
-            <p className="text-gray-400 leading-relaxed">{pillar.desc}</p>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: CALCULADORA DE IMPACTO
-// ============================================
-function ImpactCalculator() {
+function Calculadora() {
   const [faturamento, setFaturamento] = useState(15000);
-  const [inadimplencia, setInadimplencia] = useState(0.20); // 20%
-
-  // Cálculo de Prejuízo Anual
-  const prejuizoAnual = faturamento * inadimplencia * 12;
-  
-  // Preço do Ecossistema Azul Premium (referência)
-  const ecossistemaPremium = 147.90;
-  
-  // Quantos meses de Ecossistema
-  const mesesEcossistema = Math.floor(prejuizoAnual / ecossistemaPremium);
-
+  const [atraso, setAtraso] = useState(15);
+  const perda = (faturamento * atraso) / 100;
+  const fmt = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   return (
-    <section id="calculadora" className="py-20 px-6 bg-gradient-to-b from-[#0a0a0a] to-[#050505]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-5xl mx-auto"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Calculadora de inadimplência
-        </h2>
-        <p className="text-center text-gray-400 mb-12 text-lg">
-          Descubra quanto você está perdendo por inadimplência
-        </p>
-
-        <div className="p-6 md:p-10 bg-[#111] rounded-3xl border border-gray-800">
-          {/* Sliders */}
-          <div className="grid md:grid-cols-2 gap-6 md:gap-12 mb-10">
-            {/* Slider 1: Faturamento */}
-            <div>
-              <label className="text-gray-400 font-semibold mb-4 block">
-                Seu Faturamento Mensal
-              </label>
-              <p className="text-3xl font-bold text-[#00f5d4] mb-6">
-                R$ {faturamento.toLocaleString('pt-BR')}
-              </p>
-              <input
-                type="range"
-                min="1000"
-                max="50000"
-                step="1000"
-                value={faturamento}
-                onChange={(e) => setFaturamento(Number(e.target.value))}
-                className="w-full h-3 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#00f5d4]"
-              />
-              <div className="flex justify-between text-xs text-gray-600 mt-2">
-                <span>R$ 1k</span>
-                <span>R$ 50k</span>
-              </div>
-            </div>
-
-            {/* Slider 2: Inadimplência */}
-            <div>
-              <label className="text-gray-400 font-semibold mb-4 block">
-                Taxa de Inadimplência
-              </label>
-              <p className="text-3xl font-bold text-[#00f5d4] mb-6">
-                {(inadimplencia * 100).toFixed(0)}%
-              </p>
-              <input
-                type="range"
-                min="0.05"
-                max="0.50"
-                step="0.01"
-                value={inadimplencia}
-                onChange={(e) => setInadimplencia(Number(e.target.value))}
-                className="w-full h-3 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#00f5d4]"
-              />
-              <div className="flex justify-between text-xs text-gray-600 mt-2">
-                <span>5%</span>
-                <span>50%</span>
-              </div>
-            </div>
+    <section id="calculadora" className="bg-[#0a0a0a] px-4 py-20 md:px-6">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Quanto a clínica perde com falta, pacote e parcela sem controle?</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-gray-400">Arraste e veja uma estimativa do que fica pelo caminho todo mês entre horários vazios e parcelas atrasadas.</p>
+        <div className="mt-10 rounded-3xl border border-gray-800 bg-[#111] p-6 md:p-10">
+          <label className="text-sm font-medium text-gray-300">Faturamento mensal da clínica: <span className="font-bold text-[#00f5d4]">{fmt(faturamento)}</span></label>
+          <input type="range" min={3000} max={80000} step={1000} value={faturamento} onChange={(e) => setFaturamento(Number(e.target.value))} className="mt-3 w-full accent-[#00f5d4]" />
+          <label className="mt-8 block text-sm font-medium text-gray-300">Faltas e parcelas em atraso: <span className="font-bold text-[#00f5d4]">{atraso}%</span></label>
+          <input type="range" min={0} max={40} step={1} value={atraso} onChange={(e) => setAtraso(Number(e.target.value))} className="mt-3 w-full accent-[#00f5d4]" />
+          <div className="mt-10 grid gap-4 text-center sm:grid-cols-3">
+            <div className="rounded-2xl bg-[#1a1a1a] p-5"><p className="text-sm text-gray-400">Perda estimada por mês</p><p className="mt-1 text-2xl font-extrabold text-red-400">{fmt(perda)}</p></div>
+            <div className="rounded-2xl bg-[#1a1a1a] p-5"><p className="text-sm text-gray-400">Perda estimada por ano</p><p className="mt-1 text-2xl font-extrabold text-red-400">{fmt(perda * 12)}</p></div>
+            <div className="rounded-2xl bg-[#1a1a1a] p-5"><p className="text-sm text-gray-400">Plano Pro</p><p className="mt-1 text-2xl font-extrabold text-[#00f5d4]">R$ 69,90/mês</p></div>
           </div>
-
-          {/* Resultado Principal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="p-8 bg-gradient-to-r from-[#00f5d4]/10 to-[#0a0a0a] rounded-2xl border border-[#00f5d4]/30 mb-8"
-          >
-            <p className="text-gray-500 text-sm mb-2">Prejuízo Anual Estimado</p>
-            <p className="text-5xl font-bold text-[#00f5d4] mb-6">
-              R$ {prejuizoAnual.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </p>
-
-            {/* Gancho de Autoridade */}
-            <p className="text-gray-300 text-lg mb-4">
-              Este valor pagaria <span className="font-bold text-[#00f5d4]">{mesesEcossistema} meses</span> do nosso Ecossistema Premium.
-            </p>
-
-            {/* Reforço */}
-            <div className="border-t border-[#00f5d4]/20 pt-4">
-              <p className="text-gray-400 text-base">
-                Com o Ecossistema Azul, você organiza a cobrança e trabalha para reduzir esse prejuízo mês a mês.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-center mb-8"
-          >
-            <a
-              href={CTA_URL}
-              className="inline-block bg-[#00f5d4] text-black px-8 sm:px-12 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-white transition-all transform hover:scale-105"
-            >
-              Estancar prejuízo agora
-            </a>
-          </motion.div>
-
-          {/* Rodapé Educativo */}
-          <p className="text-center text-gray-500 text-xs italic">
-            Simulação ilustrativa: aplicamos sua taxa de inadimplência sobre o faturamento mensal para estimar o prejuízo anual. O resultado não é uma promessa de recuperação — ele depende da sua cobrança e dos seus clientes.
-          </p>
+          <p className="mt-6 text-center text-xs text-gray-500">Estimativa ilustrativa, com base nos valores que você informou.</p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
-// ============================================
-// COMPONENTE: SEÇÃO DE FUNCIONALIDADES
-// ============================================
-function FeaturesSection() {
-  const features = [
-    {
-      title: "Agenda Azul",
-      desc: "Centralize todos os seus compromissos e agendamentos. Nunca mais perca uma oportunidade de venda por falta de organização.",
-      icon: "📅"
-    },
-    {
-      title: "Dashboard de Saúde Financeira",
-      desc: "Acompanhe em um só painel o que entra, o que sai e o que está a receber. Tenha o controle do seu caixa e não deixe valores esquecidos para trás.",
-      icon: "💰"
-    },
-    {
-      title: "Assistente de Vendas",
-      desc: "Painel de métricas com mensagens preparadas de venda e cobrança para revisar e enviar. O Assistente Azul prepara o texto, você revisa e envia pelo WhatsApp.",
-      icon: "🤖"
-    },
-    {
-      title: "Lembretes Humanizados",
-      desc: "Prepare mensagens gentis e profissionais com link Pix embutido. Você envia com um clique, sem qualquer constrangimento.",
-      icon: "💬"
-    },
-    {
-      title: "Gestão de Clientes 360º",
-      desc: "Histórico completo, status de pagamentos e dados organizados. Saiba exatamente quem está em dia e quem precisa de um toque.",
-      icon: "👥"
-    },
-    {
-      title: "Você decide o envio",
-      desc: "Você decide o que enviar e quando. Mensagens em horário comercial e linguagem profissional, para proteger sua marca e sua reputação.",
-      icon: "🛡️"
-    }
-  ];
-
+function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="py-20 px-6 bg-[#050505]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Subtítulo */}
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center text-[#00f5d4] font-semibold text-sm tracking-widest uppercase mb-4"
-        >
-          — FUNCIONALIDADES
-        </motion.p>
-
-        {/* Título Principal */}
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-5xl font-bold text-center mb-4"
-        >
-          O Ecossistema definitivo para o <span className="text-[#00f5d4]">microempreendedor</span>
-        </motion.h2>
-
-        {/* Subtítulo Descritivo */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center text-gray-400 text-lg max-w-3xl mx-auto mb-16"
-        >
-          Controle financeiro, agenda, cobranças e relatórios em um só lugar, sem complicações.
-        </motion.p>
-
-        {/* Grid de Funcionalidades */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.12 }}
-              whileHover={{ y: -8, borderColor: '#00f5d4' }}
-              className="p-8 border border-gray-800 rounded-2xl bg-[#111] hover:bg-[#1a1a1a] transition-all flex flex-col"
-            >
-              {/* Ícone */}
-              <div className="text-5xl mb-6">{feature.icon}</div>
-
-              {/* Título da Funcionalidade */}
-              <h3 className="text-xl font-bold mb-4 text-white">{feature.title}</h3>
-
-              {/* Descrição */}
-              <p className="text-gray-400 leading-relaxed text-sm flex-grow">
-                {feature.desc}
-              </p>
-
-              {/* Indicador Visual */}
-              <div className="mt-6 pt-6 border-t border-gray-800/50">
-                <div className="w-full h-1 bg-gradient-to-r from-[#00f5d4]/0 via-[#00f5d4] to-[#00f5d4]/0 rounded-full"></div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: SEÇÃO DE CONFIANÇA (DIFERENCIAL PREMIUM)
-// ============================================
-function TrustSection() {
-  const benefits = [
-    {
-      title: "Comece grátis por 14 dias",
-      desc: "Teste o Ecossistema Azul sem cartão de crédito e sem compromisso. Você só decide assinar depois de usar."
-    },
-    {
-      title: "Relatórios e scripts de venda",
-      desc: "Dashboards e relatórios para acompanhar seu caixa, além de scripts de cobrança e venda prontos para revisar e enviar."
-    },
-    {
-      title: "Suporte por WhatsApp",
-      desc: "Suporte por WhatsApp em horário comercial para tirar dúvidas de uso e ajudar você a começar."
-    },
-    {
-      title: "Acesso antecipado a novidades",
-      desc: "No plano Premium, você recebe acesso antecipado a novos recursos conforme eles forem lançados."
-    }
-  ];
-
-  return (
-    <section className="py-20 px-6 bg-[#0a0a0a] border-t border-gray-800">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-[#00f5d4]">Diferencial Premium</span>
-          </h2>
-          <p className="text-xl text-gray-400">
-            Ferramentas práticas para organizar seu negócio, sem promessas exageradas.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {benefits.map((benefit, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
-              className="p-8 rounded-2xl border border-gray-800 hover:border-[#00f5d4]/50 bg-[#111] transition-all"
-            >
-              <div className="w-12 h-12 rounded-full bg-[#00f5d4]/10 flex items-center justify-center mb-6">
-                <div className="w-6 h-6 bg-[#00f5d4] rounded-full"></div>
-              </div>
-              <h3 className="text-xl font-bold mb-3">{benefit.title}</h3>
-              <p className="text-gray-400">{benefit.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: TABELA DE PREÇOS
-// ============================================
-function PricingSection() {
-  const plans = [
-    {
-      name: "Trial",
-      price: "R$ 0",
-      period: "/14 dias — sem cartão",
-      badge: "📈",
-      badgeText: "",
-      features: [
-        "Até 5 clientes",
-        "Cobranças ilimitadas",
-        "Mensagens WhatsApp + Pix",
-        "Dashboard de Performance",
-        "Saúde da Carteira"
-      ],
-      cta: "Criar conta e testar 14 dias grátis",
-      highlight: false
-    },
-    {
-      name: "Pro",
-      price: "R$ 69,90",
-      period: "/mês no cartão recorrente — escolha um módulo",
-      badge: "🚀",
-      badgeText: "MAIS POPULAR",
-      features: [
-        "Clientes ILIMITADOS",
-        "Módulo Único: Fluxo OU Agenda",
-        "Assistente Azul: Funcionalidades essenciais de Recuperação",
-        "Impacto Financeiro (Contador)",
-        "Suporte Geral 9h-18h"
-      ],
-      cta: "Criar conta e testar 14 dias grátis",
-      highlight: false
-    },
-    {
-      name: "Business",
-      price: "R$ 97,90",
-      period: "/mês no cartão recorrente",
-      badge: "💎",
-      badgeText: "RECOMENDADO CRESCIMENTO",
-      features: [
-        "Clientes ILIMITADOS",
-        "COMBO MASTER: Fluxo + Agenda",
-        "Exportação CSV Profissional",
-        "Customização de Logo (Marca)",
-        "Assistente Azul: vendas, recuperação e follow-up",
-        "Agenda Azul com agendamento pelo link e mensagem de confirmação preparada para WhatsApp"
-      ],
-      cta: "Criar conta e testar 14 dias grátis",
-      highlight: false
-    },
-    {
-      name: "Premium",
-      price: "R$ 147,90",
-      period: "/mês no cartão recorrente",
-      badge: "👑",
-      badgeText: "MAIS COMPLETO",
-      features: [
-        "Clientes ILIMITADOS",
-        "Todos os recursos do Pro e do Business",
-        "Assistente Azul: mensagens de venda e cobrança",
-        "Gerador de conteúdo para Status e scripts de venda",
-        "Dashboards avançados e relatórios de crescimento",
-        "Suporte por WhatsApp em horário comercial",
-        "Acesso antecipado a novos recursos",
-        "Agenda Azul com agendamento pelo link e mensagem de confirmação preparada para WhatsApp"
-      ],
-      cta: "Criar conta e testar 14 dias grátis",
-      highlight: true
-    }
-  ];
-
-  return (
-    <section id="preços" className="py-20 px-6">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-7xl mx-auto"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Escada de Valor
-        </h2>
-        <p className="text-center text-gray-400 mb-16 text-lg">
-          14 dias grátis, sem cartão. Depois, os planos pagos têm cobrança mensal recorrente no cartão via Mercado Pago — sem Pix mensal.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {plans.map((plan, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -10 }}
-              className={`p-8 rounded-2xl border transition-all flex flex-col ${
-                plan.highlight
-                  ? 'bg-gradient-to-br from-[#00f5d4]/10 to-[#0a0a0a] border-[#00f5d4] shadow-lg shadow-[#00f5d4]/20'
-                  : 'bg-[#111] border-gray-800 hover:border-gray-700'
-              }`}
-            >
-              {/* Badge & Badge Text */}
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">{plan.badge}</span>
-                {plan.badgeText && (
-                  <span className={`text-xs font-bold px-3 py-1 rounded-full ${
-                    plan.highlight
-                      ? 'bg-[#00f5d4]/20 text-[#00f5d4]'
-                      : 'bg-gray-800/50 text-gray-300'
-                  }`}>
-                    {plan.badgeText}
-                  </span>
-                )}
-              </div>
-
-              {/* Plan Name */}
-              <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-
-              {/* Price */}
-              <div className="mb-4">
-                <span className="text-4xl font-bold text-[#00f5d4]">{plan.price}</span>
-                <span className="text-gray-500 text-xs ml-2">{plan.period}</span>
-              </div>
-
-              <div className="border-t border-gray-800 my-6"></div>
-
-              {/* Features */}
-              <ul className="space-y-3 mb-8 flex-grow">
-                {plan.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-3 text-gray-400 text-sm">
-                    <span className="text-[#00f5d4] font-bold mt-1 flex-shrink-0">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA Button */}
-              <a
-                href={CTA_URL}
-                className={`block text-center py-3 px-4 rounded-lg font-bold transition-all ${
-                  plan.highlight
-                    ? 'bg-[#00f5d4] text-black hover:bg-white'
-                    : 'border border-gray-700 text-gray-300 hover:border-[#00f5d4] hover:text-[#00f5d4]'
-                }`}
-              >
-                {plan.cta}
-              </a>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="text-center text-gray-500 text-sm italic mt-12"
-        >
-          Planos pagos: cobrança mensal recorrente no cartão via Mercado Pago, com renovação automática até o cancelamento (sem Pix mensal). Cancele quando quiser, sem fidelidade ou multa; o acesso continua até o fim do ciclo já pago. Garantia de 7 dias corridos na primeira assinatura, com reembolso integral.
-        </motion.p>
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: SEGURANÇA E CONFORMIDADE
-// ============================================
-function SecurityComplianceSection() {
-  const pillars = [
-    {
-      title: "Controle Humano",
-      desc: "Seja no Fluxo ou na Agenda, a palavra final é sempre sua. Tecnologia que assiste, não que substitui.",
-      icon: "🛡️"
-    },
-    {
-      title: "Conformidade Ética",
-      desc: "Proteção integrada em todo o ecossistema: envios respeitam horários comerciais e mantêm linguagem profissional, preservando a reputação da sua marca contra abusos.",
-      icon: "⚖️"
-    },
-    {
-      title: "Proteção de dados (LGPD)",
-      desc: "Seus dados e os dos seus clientes são tratados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Veja os detalhes na nossa Política de Privacidade, no rodapé desta página.",
-      icon: "🔐"
-    },
-    {
-      title: "Custo do Silêncio",
-      desc: "Você decide o que enviar e quando. Sem surpresas, sem contratos abusivos.",
-      icon: "✨"
-    }
-  ];
-
-  return (
-    <section className="py-20 px-6 bg-[#0a0a0a] border-t border-gray-800">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Título Principal */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold text-center mb-4"
-        >
-          <span className="text-[#00f5d4]">Você no controle.</span> Organização com responsabilidade.
-        </motion.h2>
-
-        {/* Subtítulo */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-center text-gray-400 text-lg max-w-3xl mx-auto mb-16 leading-relaxed"
-        >
-          O Ecossistema Azul não é um automatizador de spams, é um braço estratégico do seu negócio. Você mantém o controle, a ética e a conformidade legal em cada interação.
-        </motion.p>
-
-        {/* Grid de Pilares */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pillars.map((pillar, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -8, borderColor: '#00f5d4' }}
-              className="p-8 border border-gray-800 rounded-2xl bg-[#111] hover:bg-[#1a1a1a] transition-all flex flex-col"
-            >
-              {/* Ícone */}
-              <div className="text-5xl mb-6">{pillar.icon}</div>
-
-              {/* Título do Pilar */}
-              <h3 className="text-xl font-bold mb-4 text-white">{pillar.title}</h3>
-
-              {/* Descrição */}
-              <p className="text-gray-400 leading-relaxed text-sm flex-grow">
-                {pillar.desc}
-              </p>
-
-              {/* Linha decorativa inferior */}
-              <div className="mt-6 pt-6 border-t border-gray-800/50">
-                <div className="w-full h-1 bg-gradient-to-r from-[#00f5d4]/0 via-[#00f5d4] to-[#00f5d4]/0 rounded-full"></div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Call-to-Action Final */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 text-center"
-        >
-          <p className="text-gray-400 mb-6 text-lg">
-            Pronto para organizar sua operação com controle e conformidade?
-          </p>
-          <a
-            href={CTA_URL}
-            className="inline-block bg-[#00f5d4] text-black px-8 sm:px-10 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-white transition-all transform hover:scale-105"
-          >
-            Começar com 14 dias grátis — Sem riscos
-          </a>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
-// Seção de depoimentos removida na Fase 1 (os depoimentos anteriores não tinham comprovação).
-// Voltar a incluir somente com depoimentos reais e autorização por escrito dos clientes.
-
-
-// ============================================
-// COMPONENTE: FAQ AMPLIADO
-// ============================================
-function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const faqs = [
-    {
-      q: "O sistema envia mensagens automaticamente?",
-      a: "Não. O Fluxo Azul prepara a mensagem para você, mas você tem controle total do envio. Você fica no comando de cada comunicação com seus clientes."
-    },
-    {
-      q: "É seguro? Vocês cumprem LGPD?",
-      a: "Tratamos os dados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Os dados ficam armazenados em servidores seguros e você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento. Veja nossa Política de Privacidade no rodapé desta página."
-    },
-    {
-      q: "Preciso saber de tecnologia para usar?",
-      a: "Não. O Ecossistema Azul foi feito para ser simples de usar, e você conta com suporte por WhatsApp em horário comercial para tirar dúvidas."
-    },
-    { q: "Posso cancelar quando quiser?", a: "Sim. Não há fidelidade nem multa: você cancela quando quiser e o acesso continua até o fim do ciclo mensal já pago, sem novas cobranças depois disso." },
-    {
-      q: "Tem garantia?",
-      a: "Sim. Você tem 14 dias de teste grátis, sem cartão, e garantia de 7 dias na primeira assinatura, com devolução integral do valor pago. Se não gostar, cancela sem perder nada."
-    },
-    {
-      q: "Como funciona o suporte?",
-      a: "O suporte é pelo WhatsApp, em horário comercial. Você tira dúvidas de uso do Fluxo Azul, da Agenda Azul e do Assistente Azul e recebe orientação para configurar sua operação no seu ritmo."
-    },
-    {
-      q: "Posso migrar de plano conforme minha empresa cresce?",
-      a: "Sim! Fale com o suporte pelo WhatsApp para trocar de plano. A cobrança é ajustada conforme o novo plano escolhido."
-    },
-    {
-      q: "Como funciona o pagamento após o trial?",
-      a: "Após os 14 dias, você escolhe o plano e assina com cobrança mensal recorrente no cartão via Mercado Pago, direto no app. A assinatura renova automaticamente todo mês até você cancelar no app quando há assinatura ativa no Mercado Pago, ou pelo suporte — sem multa e sem fidelidade; ao cancelar, o acesso continua até o fim do ciclo já pago. Se desistir em até 7 dias corridos da primeira assinatura, devolvemos o valor integral."
-    }
-  ];
-
-  return (
-    <section id="faq" className="py-20 px-6 bg-[#0a0a0a]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-3xl mx-auto"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-          Dúvidas Frequentes
-        </h2>
-        <p className="text-center text-gray-400 mb-12">
-          Tudo que você precisa saber sobre a Fluxo Azul
-        </p>
-
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="border border-gray-800 rounded-lg overflow-hidden"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full p-6 flex justify-between items-center hover:bg-[#111] transition-colors text-left"
-              >
-                <span className="font-semibold text-lg">{faq.q}</span>
-                <motion.div
-                  animate={{ rotate: openIndex === idx ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <ChevronDown size={20} className="text-[#00f5d4]" />
-                </motion.div>
+    <section id="faq" className="bg-[#050505] px-4 py-20 md:px-6">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Perguntas frequentes</h2>
+        <div className="mt-10 space-y-3">
+          {faqs.map((f, i) => (
+            <div key={f.q} className="rounded-2xl border border-gray-800 bg-[#111]">
+              <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold text-white">
+                {f.q}<ChevronDown className={open === i ? "rotate-180 transition" : "transition"} />
               </button>
-
-              <motion.div
-                initial={false}
-                animate={{ height: openIndex === idx ? 'auto' : 0 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden bg-[#0a0a0a]"
-              >
-                <p className="p-6 pt-0 text-gray-400 leading-relaxed">{faq.a}</p>
-              </motion.div>
-            </motion.div>
+              {open === i && <p className="px-5 pb-5 text-gray-400">{f.a}</p>}
+            </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
-// ============================================
-// COMPONENTE: SEÇÃO DE FECHAMENTO (CTA FINAL)
-// ============================================
-function ClosingSection() {
+export default function Home() {
   return (
-    <section className="py-20 px-6 bg-[#0a0a0a] border-t border-gray-800">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-3xl mx-auto text-center"
-      >
-        {/* Título */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold mb-4"
-        >
-          Seu dinheiro está esperando por <span className="text-[#00f5d4]">você</span>
-        </motion.h2>
-
-        {/* Subtítulo */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-gray-400 text-lg md:text-xl mb-10"
-        >
-          Comece hoje. 14 dias grátis. Sem cartão de crédito.
-        </motion.p>
-
-        {/* Botão CTA */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-10"
-        >
-          <a
-            href={CTA_URL}
-            className="inline-block bg-[#00f5d4] text-black px-8 sm:px-12 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:bg-white transition-all transform hover:scale-105"
-          >
-            ⚡ Criar minha conta grátis agora
-          </a>
-        </motion.div>
-
-        {/* Checklist */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="space-y-3"
-        >
-          <div className="flex items-center justify-center gap-3 text-gray-300">
-            <span className="text-[#00f5d4] font-bold">✓</span>
-            <span>14 dias grátis</span>
-          </div>
-          <div className="flex items-center justify-center gap-3 text-gray-300">
-            <span className="text-[#00f5d4] font-bold">✓</span>
-            <span>Sem cartão</span>
-          </div>
-          <div className="flex items-center justify-center gap-3 text-gray-300">
-            <span className="text-[#00f5d4] font-bold">✓</span>
-            <span>Cancele quando quiser</span>
-          </div>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: FOOTER
-// ============================================
-function Footer() {
-  return (
-    <footer className="py-12 px-6 border-t border-gray-800 bg-[#050505]">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto"
-      >
-        {/* Grid 3 Colunas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          {/* Logo (Esquerda) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-left"
-          >
-            <div className="text-2xl font-bold tracking-tighter text-[#00f5d4]">
-              ⚡ Fluxo Azul
-            </div>
-          </motion.div>
-
-          {/* Texto Copyright (Centro) */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <p className="text-gray-400 text-sm md:text-base">
-              © 2026 Ecossistema Azul. Conta no Azul, Empresa no Topo.
-            </p>
-          </motion.div>
-
-          {/* Link (Direita) */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-right"
-          >
-            <a
-              href={CTA_URL}
-              className="text-[#00f5d4] font-semibold hover:underline transition-all inline-flex items-center gap-2 text-sm md:text-base"
-            >
-              ⚡ Acessar o Ecossistema Azul
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Links legais */}
-        <div className="mt-8 pt-6 border-t border-gray-800 flex flex-wrap justify-center gap-6 text-sm">
-          <a href="/termos" className="text-gray-400 hover:text-[#00f5d4] transition-colors">
-            Termos de Uso
-          </a>
-          <a href="/privacidade" className="text-gray-400 hover:text-[#00f5d4] transition-colors">
-            Política de Privacidade
-          </a>
-        </div>
-      </motion.div>
-    </footer>
-  );
-}
-
-
-// ============================================
-// COMPONENTE PRINCIPAL: LANDING PAGE
-// ============================================
-export default function LandingPage() {
-  return (
-    <main className="bg-[#050505] text-gray-100 overflow-x-hidden selection:bg-[#00f5d4] selection:text-black">
+    <main className="bg-[#050505] text-gray-200">
       <Header />
-      <HeroSection />
-      <section className="bg-[#050505] px-4 py-16 md:py-24">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="mb-8 text-3xl font-bold tracking-tight text-white md:text-4xl">
-            Veja como funciona em <span className="text-[#00f5d4]">50 segundos</span>
-          </h2>
-          <video controls playsInline preload="metadata" className="mx-auto max-h-[80vh] w-full max-w-4xl rounded-2xl border border-gray-800 bg-black shadow-2xl">
-            <source src="/video-fluxo-azul-web-vertical.mp4" media="(max-width: 640px)" type="video/mp4" />
-            <source src="/video-fluxo-azul-web-horizontal.mp4" type="video/mp4" />
-          </video>
+      <section className="px-4 pb-20 pt-36 md:px-6">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mx-auto max-w-4xl text-center">
+          <p className="inline-block rounded-full border border-[#00f5d4]/40 px-4 py-1 text-sm font-medium text-[#00f5d4]">Para clínicas de estética</p>
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white md:text-6xl">A agenda, os pacotes e os pagamentos da sua <span className="text-[#00f5d4]">clínica de estética</span> em um só lugar</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-400">Menos faltas, pacotes e parcelas sob controle e mensagens preparadas para você revisar e enviar pelo seu WhatsApp — sem robô e sem IA falando com a sua paciente.</p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href={CTA_URL} className="rounded-full bg-[#00f5d4] px-8 py-4 text-lg font-bold text-black transition hover:brightness-110">Começar teste grátis de 14 dias</a>
+            <a href="#modulos" className="rounded-full border border-gray-700 px-8 py-4 text-lg font-semibold text-white transition hover:border-[#00f5d4]">Ver os módulos</a>
+          </div>
+          <p className="mt-4 text-sm text-gray-500">Sem cartão de crédito • Sem compromisso • Cancele quando quiser</p>
+          <div className="mx-auto mt-14 max-w-3xl overflow-hidden rounded-3xl border border-gray-800">
+            <video controls playsInline preload="none" className="w-full">
+              <source media="(max-width: 768px)" src="/video-fluxo-azul-web-vertical.mp4" type="video/mp4" />
+              <source src="/video-fluxo-azul-web-horizontal.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </motion.div>
+      </section>
+      <section className="bg-[#0a0a0a] px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Você reconhece essas dores na sua clínica?</h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {dores.map((d) => (
+              <article key={d.title} className="rounded-3xl border border-gray-800 bg-[#111] p-8">
+                <p className="text-4xl">{d.icon}</p><h3 className="mt-4 text-xl font-bold text-white">{d.title}</h3><p className="mt-3 text-gray-400">{d.text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-      <ProblemSection />
-      <HowItWorksSection />
-      <EcosystemSection />
-      <ImpactCalculator />
-      <FeaturesSection />
-      <TrustSection />
-      <PricingSection />
-      <SecurityComplianceSection />
-      <FAQSection />
-      <ClosingSection />
-      <Footer />
+      <section id="modulos" className="px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Três módulos, uma clínica organizada</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-gray-400">Fluxo, Agenda e Assistente trabalhando juntos — do agendamento da sessão ao pagamento da parcela.</p>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {modulos.map((m) => (
+              <article key={m.name} className="rounded-3xl border border-gray-800 bg-[#111] p-8">
+                <p className="text-4xl">{m.icon}</p><h3 className="mt-4 text-2xl font-extrabold text-white">{m.name}</h3><p className="font-medium text-[#00f5d4]">{m.tag}</p><p className="mt-3 text-gray-400">{m.text}</p>
+                <ul className="mt-5 space-y-2 text-sm text-gray-300">{m.items.map((item) => <li key={item}>✓ {item}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+          <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-[#00f5d4]/40 bg-[#00f5d4]/5 p-8 text-center">
+            <h3 className="text-xl font-bold text-white">Mensagens preparadas, sem robô</h3>
+            <p className="mt-3 text-gray-400">Nada de robô e nada de IA atendendo a sua paciente. O Assistente deixa a mensagem pronta — confirmação, lembrete de sessão ou cobrança de parcela — e você revisa e envia pelo seu WhatsApp, com a sua voz.</p>
+          </div>
+        </div>
+      </section>
+      <section className="bg-[#0a0a0a] px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Como funciona na rotina da clínica</h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {passos.map((p, i) => (
+              <article key={p.title} className="rounded-3xl border border-gray-800 bg-[#111] p-6">
+                <p className="text-sm font-bold text-[#00f5d4]">Passo {i + 1}</p><h3 className="mt-2 text-lg font-bold text-white">{p.title}</h3><p className="mt-2 text-sm text-gray-400">{p.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="beneficios" className="px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Benefícios para a sua clínica de estética</h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {beneficios.map((b) => (
+              <article key={b.title} className="rounded-3xl border border-gray-800 bg-[#111] p-8">
+                <p className="text-3xl">{b.icon}</p><h3 className="mt-3 text-lg font-bold text-white">{b.title}</h3><p className="mt-2 text-gray-400">{b.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Calculadora />
+      <section id="precos" className="px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-3xl font-extrabold text-white md:text-4xl">Preços simples, sem surpresa</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-gray-400">Comece com 14 dias grátis, sem cartão. Depois, assinatura mensal somente no cartão recorrente via Mercado Pago — sem Pix mensal. Cancele quando quiser, sem multa.</p>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {planos.map((p) => (
+              <article key={p.name} className={p.destaque ? "relative rounded-3xl border-2 border-[#00f5d4] bg-[#111] p-8" : "relative rounded-3xl border border-gray-800 bg-[#111] p-8"}>
+                {p.destaque && <p className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#00f5d4] px-3 py-1 text-xs font-bold text-black">Mais escolhido</p>}
+                <h3 className="text-xl font-extrabold text-white">{p.name}</h3>
+                <p className="mt-4 text-4xl font-extrabold text-white">{p.price}<span className="text-base font-medium text-gray-400">{p.period}</span></p>
+                <p className="mt-3 text-sm text-gray-400">{p.desc}</p>
+                <ul className="mt-6 space-y-2 text-sm text-gray-300">{p.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
+                <a href={CTA_URL} className={p.destaque ? "mt-8 block rounded-full bg-[#00f5d4] px-6 py-3 text-center font-bold text-black transition hover:brightness-110" : "mt-8 block rounded-full border border-gray-700 px-6 py-3 text-center font-bold text-white transition hover:border-[#00f5d4]"}>{p.cta}</a>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm text-gray-500">Pagamento da assinatura no cartão recorrente via Mercado Pago. Não trabalhamos com Pix mensal.</p>
+        </div>
+      </section>
+      <section className="bg-[#0a0a0a] px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-4xl">🔒</p>
+          <h2 className="mt-4 text-3xl font-extrabold text-white">Segurança para você e para as suas pacientes</h2>
+          <p className="mt-4 text-gray-400">Criptografia de ponta a ponta, backups automáticos e conformidade com a LGPD. Os dados da sua clínica são seus — e nenhuma mensagem sai sem você revisar e enviar.</p>
+        </div>
+      </section>
+      <Faq />
+      <section className="px-4 py-24 md:px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-extrabold text-white md:text-5xl">Pronta para organizar a agenda, os pacotes e os pagamentos da sua clínica?</h2>
+          <p className="mt-5 text-lg text-gray-400">Teste o Fluxo Azul grátis por 14 dias, sem cartão, e veja a diferença na rotina da sua clínica de estética.</p>
+          <a href={CTA_URL} className="mt-10 inline-block rounded-full bg-[#00f5d4] px-10 py-4 text-lg font-bold text-black transition hover:brightness-110">Começar teste grátis</a>
+        </div>
+      </section>
+      <footer className="border-t border-gray-800 px-4 py-10 md:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-gray-500 md:flex-row">
+          <p><span className="font-bold text-[#00f5d4]">⚡ Fluxo Azul</span> — agenda, pacotes e pagamentos para clínicas de estética.</p>
+          <div className="flex gap-6">
+            <a href="/privacidade" className="hover:text-[#00f5d4]">Privacidade</a>
+            <a href="/termos" className="hover:text-[#00f5d4]">Termos</a>
+            <a href={CTA_URL} className="hover:text-[#00f5d4]">Entrar</a>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
-      
