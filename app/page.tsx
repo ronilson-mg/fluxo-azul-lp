@@ -35,9 +35,9 @@ const beneficios = [
 
 const planos = [
   { name: "Trial", icon: "⚡", badge: "Comece aqui", price: "R$ 0", period: "/14 dias", desc: "Teste a clínica organizada por 14 dias, sem cartão e sem compromisso.", features: ["Agenda + Fluxo + scripts do Assistente", "Até 5 clientes cadastrados", "Horários, serviços e confirmação de presença", "Parcelas, vencimentos e chave Pix na mensagem", "Scripts prontos para revisar e enviar no WhatsApp"] },
-  { name: "Pro", icon: "👑", badge: "Um módulo", price: "R$ 69,90", period: "/mês", desc: "Para quem quer resolver primeiro a agenda ou primeiro as parcelas.", features: ["Agenda OU Fluxo — você escolhe 1 módulo", "Clientes ilimitados", "Recuperação: scripts de cobrança prontos", "Painel e relatórios do módulo escolhido", "Indique e Ganhe: 30 dias grátis por indicação"] },
-  { name: "Business", icon: "🚀", badge: "⭐ Mais popular", price: "R$ 97,90", period: "/mês", desc: "O combo da clínica: agenda confirmada, parcelas organizadas e scripts para vender e recuperar.", features: ["Agenda + Fluxo + Assistente completo", "Clientes ilimitados", "Reativação, follow-up de orçamentos e campanhas", "Sua logo nos links e exportação CSV", "Relatórios e saúde financeira da clínica"] },
-  { name: "Premium", icon: "💎", badge: "💎 Recomendado crescimento", price: "R$ 147,90", period: "/mês", desc: "Tudo do Business + sua clínica anunciada para empresários numa rede só de clientes Premium.", features: ["💎 Diretório Premium: anuncie sua clínica para empresários", "Rede exclusiva: só clientes Premium anunciam e são vistos", "Tudo do Business: Agenda + Fluxo + Assistente", "Suporte prioritário no WhatsApp", "Sugerir função direto para o time técnico", "Indique e Ganhe: 30 dias grátis por indicação"] },
+  { name: "Pro", icon: "👑", badge: "Um módulo", price: "R$ 69,90", period: "/mês", desc: "Para quem quer resolver primeiro a agenda ou primeiro as parcelas.", features: ["Agenda OU Fluxo — você escolhe 1 módulo", "Clientes ilimitados", "Recuperação: scripts de cobrança prontos", "Painel e relatórios do módulo escolhido", "Indique e Ganhe (Pro, Business e Premium): 30 dias grátis por indicação"] },
+  { name: "Business", icon: "🚀", badge: "⭐ Mais popular", price: "R$ 97,90", period: "/mês", desc: "O combo da clínica: agenda confirmada, parcelas organizadas e scripts para vender e recuperar.", features: ["Agenda + Fluxo + Assistente completo", "Clientes ilimitados", "Reativação, follow-up de orçamentos e campanhas", "Sua logo nos links e exportação CSV", "Relatórios e saúde financeira da clínica", "Indique e Ganhe (Pro, Business e Premium): 30 dias grátis por indicação"] },
+  { name: "Premium", icon: "💎", badge: "💎 Recomendado crescimento", price: "R$ 147,90", period: "/mês", desc: "Tudo do Business + sua clínica anunciada para empresários numa rede só de clientes Premium.", features: ["💎 Diretório Premium: anuncie sua clínica para empresários", "Exclusivo Premium: só clientes Premium anunciam e são vistos na rede", "Tudo do Business: Agenda + Fluxo + Assistente", "Suporte prioritário no WhatsApp", "Sugerir função direto para o time técnico", "Indique e Ganhe (Pro, Business e Premium): 30 dias grátis por indicação"] },
 ];
 
 const faqs = [
@@ -191,7 +191,7 @@ export default function Home() {
 
       <section id="precos" className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="text-center text-3xl font-extrabold">Planos para a sua clínica</h2>
-        <p className="mt-3 text-center text-slate-600">Comece com 14 dias grátis, sem cartão. Depois, escolha: 1 módulo no Pro, o combo completo no Business ou o combo + rede de empresários no Premium. Cancele quando quiser.</p>
+        <p className="mt-3 text-center text-slate-600">Comece com 14 dias grátis, sem cartão. Depois, escolha: 1 módulo no Pro, o combo completo no Business ou o combo + rede de empresários no Premium. Indique e Ganhe vale no Pro, Business e Premium; só o Diretório é exclusivo do Premium. Cancele quando quiser.</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {planos.map((p) => (
             <article key={p.name} className={`flex flex-col rounded-3xl border p-6 ${p.name === "Business" ? "border-emerald-400 shadow-xl shadow-emerald-500/25 lg:-translate-y-3" : p.name === "Premium" ? "border-amber-500/70 shadow-lg shadow-amber-500/20" : "border-slate-200"}`}>
