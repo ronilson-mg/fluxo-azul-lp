@@ -13,15 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fluxo Azul - Ecossistema de Vendas e Gestão Financeira",
-  description: "Transforme sua operação em uma máquina de vendas. Fluxo financeiro, agendamento e cobrança por WhatsApp em um só lugar. Teste grátis por 14 dias.",
-  keywords: "Fluxo Azul, gestão financeira, agendamento, cobrança WhatsApp, software SaaS",
+  title: "Fluxo Azul para Clínicas de Estética - Agenda, Pacotes e Pagamentos",
+  description:
+    "Agenda, pacotes e pagamentos da sua clínica de estética em um só lugar. Mensagens preparadas para você revisar e enviar, sem robô. Teste grátis por 14 dias, sem cartão.",
+  keywords:
+    "Fluxo Azul, clínica de estética, agenda para clínica de estética, pacotes de estética, pagamentos, parcelas, mensagens WhatsApp",
   authors: [{ name: "Fluxo Azul" }],
   openGraph: {
     type: "website",
-    title: "Fluxo Azul - Ecossistema de Vendas e Gestão Financeira",
-    description: "Transforme sua operação em uma máquina de vendas. Teste grátis por 14 dias.",
-    url: "https://fluxo-azul-lp.vercel.app",
+    title: "Fluxo Azul para Clínicas de Estética - Agenda, Pacotes e Pagamentos",
+    description:
+      "Menos faltas, pacotes e parcelas sob controle e mensagens preparadas para você revisar e enviar. Teste grátis por 14 dias.",
+    url: "https://fluxo.vendaazul.com.br",
   },
 };
 
