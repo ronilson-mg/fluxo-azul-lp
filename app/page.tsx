@@ -12,38 +12,38 @@ const dores = [
 ];
 
 const modulos = [
-  { icon: "💰", name: "Fluxo", tag: "Parcelas organizadas", text: "O financeiro da clínica em um só lugar: parcelas pagas e a vencer, vencimentos próximos e o que está em atraso.", items: ["Parcelas organizadas por paciente", "Vencimentos e atrasos visíveis", "Entradas e saídas do mês"] },
-  { icon: "🗓️", name: "Agenda", tag: "Horários e confirmações", text: "Sua agenda de atendimentos com confirmação de presença, para reduzir faltas e horários vagos.", items: ["Agenda de atendimentos", "Confirmação de presença", "Horários vagos visíveis"] },
-  { icon: "💬", name: "Assistente", tag: "Scripts prontos para revisar", text: "Scripts prontos para você revisar e enviar pelo seu WhatsApp: confirmar horário, lembrar do atendimento e falar da parcela. Sem IA falando pela sua clínica.", items: ["Scripts prontos para revisar", "Você revisa antes de enviar", "Envio pelo seu WhatsApp"] },
+  { icon: "📅", name: "Agenda Azul", tag: "Agenda", text: "Sua agenda de atendimentos com confirmação de presença e sinal via Pix para reduzir faltas e horários vazios.", items: ["Horários e serviços da clínica", "Confirmação de presença", "Sinal via Pix com % do serviço"] },
+  { icon: "💰", name: "Fluxo Azul", tag: "Financeiro", text: "O financeiro da clínica em um só lugar: parcelas, vencimentos e atrasos organizados para você cobrar sem constrangimento.", items: ["Parcelas pagas, a vencer e em atraso", "Chave Pix na mensagem de cobrança", "Relatórios e saúde financeira"] },
+  { icon: "💬", name: "Assistente", tag: "Scripts prontos para revisar", text: "Scripts prontos para você revisar e enviar pelo seu WhatsApp: confirmar horário, lembrar do atendimento e falar da parcela. Nada é enviado automaticamente: você revisa e envia pelo seu WhatsApp.", items: ["Scripts prontos para revisar", "Você revisa antes de enviar", "Envio pelo seu WhatsApp"] },
 ];
 
 const passos = [
   { title: "Cadastre a paciente", text: "Registre a paciente e as parcelas combinadas, com valores e vencimentos." },
   { title: "Organize a agenda", text: "Marque os atendimentos na Agenda e confirme a presença antes do horário." },
   { title: "Acompanhe as parcelas", text: "Veja as parcelas pagas, as que vencem e as que estão em atraso no Fluxo." },
-  { title: "Revise e envie o script", text: "Escolha um script pronto, revise o texto e envie pelo seu WhatsApp. Sem IA." },
+  { title: "Revise e envie o script", text: "Escolha um script pronto, revise o texto e envie pelo seu WhatsApp. Nada é enviado automaticamente." },
 ];
 
 const beneficios = [
   { icon: "✅", title: "Menos faltas", text: "Confirmação de presença organizada para o horário não ficar vazio." },
   { icon: "🧾", title: "Parcelas organizadas", text: "Parcelas pagas, a vencer e em atraso visíveis em um só lugar." },
   { icon: "💳", title: "Vencimento sob controle", text: "Quem pagou, quem vence e quem atrasou — sem conferir planilha." },
-  { icon: "💬", title: "Scripts prontos para revisar", text: "Texto pronto para você revisar e enviar. Sem IA falando pela sua clínica." },
-  { icon: "📊", title: "Financeiro da clínica", text: "Entradas, saídas e resultado do mês sem fechar o dia na calculadora." },
+  { icon: "💬", title: "Scripts prontos para revisar", text: "Texto pronto para você revisar e enviar. Nada é enviado automaticamente: você revisa e envia pelo seu WhatsApp." },
+  { icon: "📊", title: "Financeiro da clínica", text: "Recebimentos, parcelas a vencer, atrasos e saúde financeira sem fechar o dia na calculadora." },
   { icon: "📱", title: "Funciona no celular", text: "Acompanhe agenda e parcelas de onde você estiver." },
 ];
 
 const planos = [
-  { name: "Trial", price: "R$ 0", period: "/14 dias", desc: "Teste grátis por 14 dias, sem cartão. Sem compromisso.", features: ["Acesso para conhecer a plataforma", "Agenda e parcelas organizadas", "Scripts prontos para revisar"] },
-  { name: "Pro", price: "R$ 69,90", period: "/mês", desc: "Um módulo para organizar a clínica: Fluxo ou Agenda.", features: ["Fluxo ou Agenda", "Parcelas organizadas ou confirmações", "Scripts prontos para revisar, sem IA"] },
-  { name: "Business", price: "R$ 97,90", period: "/mês", desc: "O combo Fluxo + Agenda: parcelas organizadas e horários confirmados.", features: ["Fluxo + Agenda", "Parcelas pagas, a vencer e em atraso", "Confirmação de presença"] },
-  { name: "Premium", price: "R$ 147,90", period: "/mês", desc: "O ecossistema completo para a clínica que não quer perder horário nem parcela.", features: ["Fluxo + Agenda + Assistente", "Scripts prontos para revisar, sem IA", "Financeiro da clínica em um só lugar"] },
+  { name: "Trial", badge: "Comece aqui", price: "R$ 0", period: "/14 dias", desc: "Teste a clínica organizada por 14 dias, sem cartão e sem compromisso.", features: ["Agenda + Fluxo + scripts do Assistente", "Até 5 clientes cadastrados", "Horários, serviços e confirmação de presença", "Parcelas, vencimentos e chave Pix na mensagem", "Scripts prontos para revisar e enviar no WhatsApp"] },
+  { name: "Pro", badge: "Um módulo", price: "R$ 69,90", period: "/mês", desc: "Para quem quer resolver primeiro a agenda ou primeiro as parcelas.", features: ["Agenda OU Fluxo — você escolhe 1 módulo", "Clientes ilimitados", "Recuperação: scripts de cobrança prontos", "Painel e relatórios do módulo escolhido", "Indique e Ganhe: 30 dias grátis por indicação"] },
+  { name: "Business", badge: "Mais escolhido", price: "R$ 97,90", period: "/mês", desc: "O combo da clínica: agenda confirmada, parcelas organizadas e scripts para vender e recuperar.", features: ["Agenda + Fluxo + Assistente completo", "Clientes ilimitados", "Reativação, follow-up de orçamentos e campanhas", "Sua logo nos links e exportação CSV", "Relatórios e saúde financeira da clínica"] },
+  { name: "Premium", badge: "💎 Rede de empresários", price: "R$ 147,90", period: "/mês", desc: "Tudo do Business + sua clínica anunciada para empresários numa rede só de clientes Premium.", features: ["💎 Diretório Premium: anuncie sua clínica para empresários", "Rede exclusiva: só clientes Premium anunciam e são vistos", "Tudo do Business: Agenda + Fluxo + Assistente", "Suporte prioritário no WhatsApp", "Sugerir função direto para o time técnico", "Indique e Ganhe: 30 dias grátis por indicação"] },
 ];
 
 const faqs = [
   { q: "O Fluxo Azul serve para a minha clínica de estética?", a: "Sim. O Fluxo Azul foi feito para clínicas de estética que querem organizar a agenda, confirmar presença e acompanhar as parcelas das pacientes em um só lugar." },
-  { q: "Os scripts são escritos por IA?", a: "Não. São scripts prontos para você revisar e enviar pelo seu WhatsApp. Sem IA falando pela sua clínica: quem aprova o texto é você." },
-  { q: "Como funciona o teste grátis?", a: "Você testa por 14 dias, sem cartão de crédito e sem compromisso. Se fizer sentido para a sua clínica, você escolhe um plano dentro da plataforma." },
+  { q: "Os scripts são escritos por IA?", a: "Os scripts do Assistente são textos prontos para você revisar e enviar pelo seu WhatsApp — nada é enviado automaticamente. No Fluxo, há ainda um gerador opcional de mensagem de cobrança." },
+  { q: "Como funciona o teste grátis?", a: "Você testa por 14 dias, sem cartão: Agenda + Fluxo + scripts do Assistente, com até 5 clientes. Depois, escolha Pro (1 módulo), Business (combo completo) ou Premium (combo + Diretório Premium)." }, { q: "O que é o Diretório Premium?", a: "É a rede exclusiva de clientes Premium: só quem assina o Premium anuncia a própria clínica e é visto por outros empresários Premium. Não está incluído no Trial, Pro ou Business." },
   { q: "Posso pagar a mensalidade no Pix?", a: "Não. A assinatura mensal é somente no cartão recorrente." },
   { q: "Preciso instalar alguma coisa?", a: "Não. O Fluxo Azul funciona no navegador, no computador e no celular." },
 ];
@@ -92,7 +92,7 @@ export default function Home() {
             <p className="mb-4 inline-block rounded-full bg-blue-100 px-4 py-1 text-sm font-semibold text-blue-700">Para clínicas de estética</p>
             <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Agenda confirmada. <span className="text-blue-600">Parcelas organizadas.</span></h1>
             <p className="mt-5 text-lg text-slate-600">O Fluxo Azul organiza os horários da sua clínica, ajuda a confirmar a presença das pacientes e mantém as parcelas pagas, a vencer e em atraso em um só lugar.</p>
-            <p className="mt-3 text-slate-600">Scripts prontos para você revisar e enviar pelo seu WhatsApp — sem IA falando pela sua clínica.</p>
+            <p className="mt-3 text-slate-600">Scripts prontos para você revisar e enviar pelo seu WhatsApp — Nada é enviado automaticamente: você revisa e envia pelo seu WhatsApp.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={CTA_URL} className="rounded-full bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">Testar grátis por 14 dias</a>
               <a href="#modulos" className="rounded-full border border-slate-300 px-7 py-3.5 font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700">Ver como funciona</a>
@@ -109,7 +109,7 @@ export default function Home() {
             <div className="mt-6 rounded-2xl bg-blue-600 p-5 text-white">
               <p className="text-sm text-blue-100">Script pronto para revisar</p>
               <p className="mt-2 font-medium">“Olá! Passando para confirmar seu horário de amanhã. Posso confirmar?”</p>
-              <p className="mt-3 text-sm text-blue-100">Você revisa e envia pelo seu WhatsApp. Sem IA.</p>
+              <p className="mt-3 text-sm text-blue-100">Você revisa e envia pelo seu WhatsApp. Nada é enviado automaticamente.</p>
             </div>
           </motion.div>
         </div>
@@ -191,11 +191,11 @@ export default function Home() {
 
       <section id="precos" className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="text-center text-3xl font-extrabold">Planos para a sua clínica</h2>
-        <p className="mt-3 text-center text-slate-600">Comece com 14 dias grátis, sem cartão. A assinatura mensal é no cartão recorrente.</p>
+        <p className="mt-3 text-center text-slate-600">Comece com 14 dias grátis, sem cartão. Depois, escolha: 1 módulo no Pro, o combo completo no Business ou o combo + rede de empresários no Premium. Cancele quando quiser.</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {planos.map((p) => (
-            <article key={p.name} className="flex flex-col rounded-3xl border border-slate-200 p-6">
-              <h3 className="font-extrabold">{p.name}</h3>
+            <article key={p.name} className={`flex flex-col rounded-3xl border p-6 ${p.name === "Business" ? "border-blue-500 shadow-xl shadow-blue-600/25 lg:-translate-y-3" : p.name === "Premium" ? "border-teal-400 shadow-lg shadow-teal-500/20" : "border-slate-200"}`}>
+              <span className={`mb-3 w-fit rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${p.name === "Premium" ? "bg-teal-400 text-slate-950" : "bg-blue-600 text-white"}`}>{p.badge}</span><h3 className="text-xl font-extrabold">{p.name}</h3>
               <p className="mt-4 text-3xl font-extrabold">{p.price}<span className="text-base font-semibold text-slate-500">{p.period}</span></p>
               <p className="mt-3 text-sm text-slate-600">{p.desc}</p>
               <ul className="mt-5 flex-1 space-y-2 text-sm text-slate-700">
